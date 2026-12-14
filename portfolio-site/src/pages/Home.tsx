@@ -100,7 +100,7 @@ export default function Home() {
       <div className="fixed inset-0 pointer-events-none z-[-2] bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
 
       {/* ── STICKY NAV ── */}
-      <header className="fixed top-0 w-full z-50 border-b border-white/10 bg-background/70 backdrop-blur-md">
+      <header className="fixed top-0 w-full z-50 border-b-2 border-primary bg-background/70 backdrop-blur-md">
         <nav className="w-full px-4 md:px-8 h-16 flex items-center justify-between gap-2">
           <a
             href="#home"
@@ -111,13 +111,13 @@ export default function Home() {
             KS
           </a>
 
-          <div className="flex items-center gap-1 sm:gap-4 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-1 sm:gap-3 overflow-x-auto scrollbar-none">
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 onClick={(e) => scrollTo(e, item.href)}
-                className={`whitespace-nowrap text-xs sm:text-[15px] font-mono uppercase tracking-[0.03em] sm:tracking-[0.14em] px-1.5 sm:px-2 py-1.5 rounded transition-colors duration-200 ${
+                className={`whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-2 sm:px-2.5 py-1.5 rounded transition-colors duration-200 ${
                   activeSection === item.href.slice(1)
                     ? "text-primary bg-primary/10 border-b-2 border-primary"
                     : "text-muted-foreground hover:text-foreground"
@@ -128,7 +128,7 @@ export default function Home() {
             ))}
             <a
               href="/work/"
-              className="whitespace-nowrap text-xs sm:text-[15px] font-mono uppercase tracking-[0.03em] sm:tracking-[0.14em] px-1.5 sm:px-2 py-1.5 rounded transition-colors duration-200 text-muted-foreground hover:text-foreground"
+              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-2 sm:px-2.5 py-1.5 rounded transition-colors duration-200 text-muted-foreground hover:text-foreground"
             >
               Websites ↗
             </a>

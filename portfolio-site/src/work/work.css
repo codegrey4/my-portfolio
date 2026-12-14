@@ -18,6 +18,7 @@
 
 @layer base {
   html {
+    scroll-behavior: smooth;
     background: var(--color-beige);
   }
   body {
