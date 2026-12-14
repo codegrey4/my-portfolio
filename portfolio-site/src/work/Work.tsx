@@ -4,7 +4,7 @@ import { work, whatsappLink, type WorkItem } from "../data/work";
 function Card({ item }: { item: WorkItem }) {
   return (
     <article className="group flex flex-col rounded-2xl border border-line bg-paper overflow-hidden transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(27,42,65,0.45)]">
-      <div className="aspect-[16/10] bg-beige-deep border-b border-line overflow-hidden">
+      <div className="aspect-[16/9] bg-beige-deep border-b border-line overflow-hidden">
         {item.image ? (
           <img
             src={item.image}
@@ -19,16 +19,11 @@ function Card({ item }: { item: WorkItem }) {
         )}
       </div>
 
-      <div className="flex flex-col flex-1 p-7 sm:p-8">
-        <div className="flex items-center justify-between gap-3 text-xs tracking-[0.16em] uppercase text-navy-soft font-mono">
-          <span>{item.category}</span>
-          <span className="rounded-full border border-line px-3 py-1 tracking-[0.12em]">{item.type}</span>
-        </div>
+      <div className="flex flex-col flex-1 p-5 sm:p-6">
+        <h2 className="font-serif font-semibold text-2xl">{item.name}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-navy-soft">{item.description}</p>
 
-        <h2 className="font-serif font-semibold text-3xl mt-5">{item.name}</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-navy-soft">{item.description}</p>
-
-        <ul className="mt-6 mb-8 flex flex-wrap gap-2">
+        <ul className="mt-4 mb-6 flex flex-wrap gap-2">
           {item.tech.map((t) => (
             <li key={t} className="text-xs rounded-full bg-beige-deep px-3 py-1 text-navy">
               {t}
@@ -36,13 +31,13 @@ function Card({ item }: { item: WorkItem }) {
           ))}
         </ul>
 
-        <div className="mt-auto pt-6 border-t border-line flex flex-wrap gap-3">
+        <div className="mt-auto pt-5 border-t border-line flex flex-wrap gap-3">
           {item.live && (
             <a
               href={item.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-tan text-beige px-5 py-2.5 text-sm font-medium hover:brightness-95 transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-tan text-beige px-4 py-2 text-[13px] font-medium hover:brightness-95 transition"
             >
               View live site <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -52,7 +47,7 @@ function Card({ item }: { item: WorkItem }) {
               href={item.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-navy/30 px-5 py-2.5 text-sm font-medium hover:border-navy transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-navy/30 px-4 py-2 text-[13px] font-medium hover:border-navy transition-colors"
             >
               <Github className="w-4 h-4" /> Code
             </a>
@@ -103,7 +98,7 @@ export default function Work() {
 
         <section id="sample" className="scroll-mt-24 pb-24">
           <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-navy-soft mb-8">Sample websites</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
             {work
               .filter((w) => w.type === "Sample")
               .map((item) => (
@@ -115,7 +110,7 @@ export default function Work() {
         <section id="client" className="scroll-mt-24 pb-28">
           <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-navy-soft mb-8">Client work</h2>
           {work.some((w) => w.type === "Client") ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
               {work
                 .filter((w) => w.type === "Client")
                 .map((item) => (
