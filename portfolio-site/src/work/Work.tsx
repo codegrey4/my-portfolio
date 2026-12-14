@@ -131,7 +131,7 @@ export default function Work() {
         </section>
 
         <section id="contact" className="scroll-mt-24 pb-28">
-          <div className="group relative overflow-hidden rounded-3xl bg-navy text-beige px-8 py-16 md:py-20 text-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-28px_rgba(5,82,138,0.7)]">
+          <div className="group relative overflow-hidden rounded-3xl bg-navy text-beige px-8 py-16 md:py-20 text-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-28px_rgba(27,42,74,0.7)]">
             <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-tan/20 blur-3xl transition-all duration-500 group-hover:bg-tan/35 group-hover:scale-125" />
             <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-beige/10 blur-3xl transition-all duration-500 group-hover:bg-beige/15 group-hover:scale-125" />
             <div className="relative">
