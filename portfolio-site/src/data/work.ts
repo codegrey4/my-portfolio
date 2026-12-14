@@ -30,5 +30,5 @@ export const work: WorkItem[] = [
 
 // WhatsApp contact for the "Get in touch" button. Number: country code + number, digits only (no + or spaces).
 export const WHATSAPP_NUMBER = "971504753239";
-export const WHATSAPP_MESSAGE = "Hey! I saw your website portfolio and I'd like a website for my business... or something else.";
+export const WHATSAPP_MESSAGE = "Hey! I saw your website portfolio and I'd like a website for my business.";
 export const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
