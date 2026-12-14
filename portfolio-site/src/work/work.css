@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
-/* Navy + beige theme, same palette as the earlier beige experiment. */
+/* Navy + beige theme, soft ivory page, white cards, navy navbar. */
 @theme inline {
-  --color-beige: #efe6d2; /* page background */
-  --color-beige-deep: #e4d9c0;
-  --color-paper: #f8f2e4; /* cards */
-  --color-navy: #14213d; /* text */
-  --color-navy-soft: #4e5a76;
-  --color-line: #d3c6a8;
-  --color-primary: #2a3f73; /* ink blue, buttons and badge */
+  --color-beige: #f7f3ea; /* page background */
+  --color-beige-deep: #ece4d3;
+  --color-paper: #ffffff; /* cards */
+  --color-navy: #14284b; /* text */
+  --color-navy-soft: #52607a;
+  --color-line: #e2d9c5;
+  --color-primary: #14284b; /* navy, buttons */
+  --color-tan: #b8956a; /* "View live site" button */
 
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;

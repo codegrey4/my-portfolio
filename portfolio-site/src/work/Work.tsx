@@ -42,7 +42,7 @@ function Card({ item }: { item: WorkItem }) {
               href={item.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary text-paper px-5 py-2.5 text-sm font-medium hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-tan text-navy px-5 py-2.5 text-sm font-medium hover:brightness-95 transition"
             >
               View live site <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -66,17 +66,19 @@ function Card({ item }: { item: WorkItem }) {
 export default function Work() {
   return (
     <div className="min-h-screen">
-      <header className="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-        <a
-          href="/"
-          aria-label="Khadija Shiraz, back to portfolio"
-          className="w-10 h-10 rounded-full bg-primary text-paper flex items-center justify-center font-serif font-bold text-lg"
-        >
-          KS
-        </a>
-        <a href="/" className="text-sm font-mono tracking-[0.14em] uppercase text-navy-soft hover:text-navy transition-colors">
-          ← Portfolio
-        </a>
+      <header className="sticky top-0 z-50 bg-navy text-beige">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+          <a
+            href="/"
+            aria-label="Khadija Shiraz, back to portfolio"
+            className="w-10 h-10 rounded-full bg-beige text-navy flex items-center justify-center font-serif font-bold text-lg"
+          >
+            KS
+          </a>
+          <a href="/" className="text-sm font-mono tracking-[0.14em] uppercase text-beige/80 hover:text-beige transition-colors">
+            ← Portfolio
+          </a>
+        </div>
       </header>
 
       <main className="max-w-6xl mx-auto px-6 md:px-10">
