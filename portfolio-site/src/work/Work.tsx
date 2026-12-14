@@ -4,7 +4,7 @@ import { work, whatsappLink, type WorkItem } from "../data/work";
 function Card({ item }: { item: WorkItem }) {
   return (
     <article className="group flex flex-col rounded-2xl border border-line bg-paper overflow-hidden transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(27,42,65,0.45)]">
-      <div className="aspect-[16/7] bg-beige-deep border-b border-line overflow-hidden">
+      <div className="aspect-[16/10] bg-beige-deep border-b border-line overflow-hidden">
         {item.image ? (
           <img
             src={item.image}
