@@ -26,3 +26,8 @@ export const work: WorkItem[] = [
     github: "https://github.com/codegrey4/brew-aura",
   },
 ];
+
+// WhatsApp contact for the "Get in touch" button. Number: country code + number, digits only (no + or spaces).
+export const WHATSAPP_NUMBER = "";
+export const WHATSAPP_MESSAGE = "Hi Khadija, I saw your website portfolio and I'd like to talk about a website for my business.";
+export const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;

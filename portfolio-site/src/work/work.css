@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
-/* Navy + beige theme, deliberately different from the dark portfolio. */
+/* Navy + beige theme, same palette as the earlier beige experiment. */
 @theme inline {
-  --color-beige: #f4efe6;
-  --color-beige-deep: #e9e1d2;
-  --color-paper: #fbf8f2;
-  --color-navy: #1b2a41;
-  --color-navy-soft: #4a5a72;
-  --color-line: #d9cfbd;
+  --color-beige: #efe6d2; /* page background */
+  --color-beige-deep: #e4d9c0;
+  --color-paper: #f8f2e4; /* cards */
+  --color-navy: #14213d; /* text */
+  --color-navy-soft: #4e5a76;
+  --color-line: #d3c6a8;
+  --color-primary: #2a3f73; /* ink blue, buttons and badge */
 
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
 @layer base {
@@ -23,5 +25,6 @@
     color: var(--color-navy);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    color-scheme: light;
   }
 }
