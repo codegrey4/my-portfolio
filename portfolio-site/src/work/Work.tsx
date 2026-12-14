@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import { work, whatsappLink, type WorkItem } from "../data/work";
 
@@ -58,7 +59,36 @@ function Card({ item }: { item: WorkItem }) {
   );
 }
 
+const NAV = [
+  ["Sample", "sample"],
+  ["Client", "client"],
+  ["Contact", "contact"],
+] as const;
+
 export default function Work() {
+  const [active, setActive] = useState<string>("");
+
+  // Underline the nav link of the section currently on screen.
+  useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current = "";
+      for (const [, id] of NAV) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(atBottom ? "contact" : current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 backdrop-blur-sm bg-navy/70">
@@ -71,12 +101,15 @@ export default function Work() {
             KS
           </a>
           <nav className="flex items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige">
-            {[
-              ["Sample", "#sample"],
-              ["Client", "#client"],
-              ["Contact", "#contact"],
-            ].map(([label, href]) => (
-              <a key={href} href={href} className="hover:underline underline-offset-4">
+            {NAV.map(([label, id]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={active === id ? "true" : undefined}
+                className={`underline-offset-[10px] decoration-2 transition-all ${
+                  active === id ? "underline" : "hover:underline decoration-beige/50"
+                }`}
+              >
                 {label}
               </a>
             ))}
