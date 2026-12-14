@@ -20,12 +20,12 @@ function Card({ item }: { item: WorkItem }) {
       </div>
 
       <div className="flex flex-col flex-1 p-5 sm:p-6">
-        <h2 className="font-serif font-semibold text-2xl">{item.name}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-navy-soft">{item.description}</p>
+        <h2 className="font-serif font-semibold text-2xl text-wood">{item.name}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-wood-soft">{item.description}</p>
 
         <ul className="mt-4 mb-6 flex flex-wrap gap-2">
           {item.tech.map((t) => (
-            <li key={t} className="text-xs rounded-full bg-beige-deep px-3 py-1 text-navy">
+            <li key={t} className="text-xs rounded-full bg-beige-deep px-3 py-1 text-wood">
               {t}
             </li>
           ))}
@@ -47,7 +47,7 @@ function Card({ item }: { item: WorkItem }) {
               href={item.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-navy/30 px-4 py-2 text-[13px] font-medium hover:border-navy transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-wood/30 text-wood px-4 py-2 text-[13px] font-medium hover:border-wood transition-colors"
             >
               <Github className="w-4 h-4" /> Code
             </a>
