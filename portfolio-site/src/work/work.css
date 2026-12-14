@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Navy + beige theme, deliberately different from the dark portfolio. */
+@theme inline {
+  --color-beige: #f4efe6;
+  --color-beige-deep: #e9e1d2;
+  --color-paper: #fbf8f2;
+  --color-navy: #1b2a41;
+  --color-navy-soft: #4a5a72;
+  --color-line: #d9cfbd;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-beige);
+  }
+  body {
+    margin: 0;
+    background: var(--color-beige);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}

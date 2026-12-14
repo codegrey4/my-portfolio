@@ -126,6 +126,12 @@ export default function Home() {
                 {item.name}
               </a>
             ))}
+            <a
+              href="/work/"
+              className="whitespace-nowrap text-xs sm:text-[15px] font-mono uppercase tracking-[0.03em] sm:tracking-[0.14em] px-1.5 sm:px-2 py-1.5 rounded transition-colors duration-200 text-muted-foreground hover:text-foreground"
+            >
+              Websites ↗
+            </a>
           </div>
         </nav>
       </header>
