@@ -42,7 +42,7 @@ function Card({ item }: { item: WorkItem }) {
               href={item.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-tan text-navy px-5 py-2.5 text-sm font-medium hover:brightness-95 transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-tan text-beige px-5 py-2.5 text-sm font-medium hover:brightness-95 transition"
             >
               View live site <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -85,7 +85,7 @@ export default function Work() {
                 {label}
               </a>
             ))}
-            <a href="/" className="text-beige hover:text-tan transition-colors">
+            <a href="/" className="text-beige hover:text-white transition-colors">
               ← <span className="hidden sm:inline">Portfolio</span>
             </a>
           </nav>
@@ -131,7 +131,7 @@ export default function Work() {
         </section>
 
         <section id="contact" className="scroll-mt-24 pb-28">
-          <div className="group relative overflow-hidden rounded-3xl bg-navy text-beige px-8 py-16 md:py-20 text-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-28px_rgba(20,40,75,0.7)]">
+          <div className="group relative overflow-hidden rounded-3xl bg-navy text-beige px-8 py-16 md:py-20 text-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-28px_rgba(5,82,138,0.7)]">
             <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-tan/20 blur-3xl transition-all duration-500 group-hover:bg-tan/35 group-hover:scale-125" />
             <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-beige/10 blur-3xl transition-all duration-500 group-hover:bg-beige/15 group-hover:scale-125" />
             <div className="relative">
@@ -141,7 +141,7 @@ export default function Work() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-8 rounded-full bg-tan text-navy px-7 py-3 text-sm font-medium transition-all duration-300 hover:bg-beige hover:scale-105"
+                className="inline-flex items-center gap-1.5 mt-8 rounded-full bg-tan text-beige px-7 py-3 text-sm font-medium transition-all duration-300 hover:bg-beige hover:text-navy hover:scale-105"
               >
                 Get in touch on WhatsApp{" "}
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

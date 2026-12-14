@@ -2,14 +2,14 @@
 
 /* Navy + beige theme, soft ivory page, white cards, navy navbar. */
 @theme inline {
-  --color-beige: #f7f3ea; /* page background */
+  --color-beige: #e7ecd5; /* page background */
   --color-beige-deep: #ece4d3;
   --color-paper: #ffffff; /* cards */
-  --color-navy: #14284b; /* text */
+  --color-navy: #05528a; /* text */
   --color-navy-soft: #52607a;
   --color-line: #e2d9c5;
-  --color-primary: #14284b; /* navy, buttons */
-  --color-tan: #b8956a; /* "View live site" button */
+  --color-primary: #05528a; /* navy, buttons */
+  --color-tan: #81654b; /* "View live site" button */
 
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
