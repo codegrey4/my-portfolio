@@ -61,40 +61,62 @@ function Card({ item }: { item: WorkItem }) {
 export default function Work() {
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-50 bg-navy text-beige">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-50 backdrop-blur-sm bg-beige/60">
+        <div className="max-w-[1500px] mx-auto px-5 md:px-8 h-16 grid grid-cols-[auto_1fr_auto] items-center gap-3">
           <a
             href="/"
             aria-label="Khadija Shiraz, back to portfolio"
-            className="w-10 h-10 rounded-full bg-beige text-navy flex items-center justify-center font-serif font-bold text-lg"
+            className="w-10 h-10 rounded-full bg-navy text-beige flex items-center justify-center font-serif font-bold text-lg"
           >
             KS
           </a>
-          <nav className="flex items-center gap-4 sm:gap-8 text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige/75">
+          <nav className="flex items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-navy">
             {[
               ["Sample", "#sample"],
               ["Client", "#client"],
               ["Contact", "#contact"],
             ].map(([label, href]) => (
-              <a key={href} href={href} className="hover:text-beige transition-colors">
+              <a key={href} href={href} className="hover:underline underline-offset-4">
                 {label}
               </a>
             ))}
-            <a href="/" className="text-beige hover:text-white transition-colors">
-              ← <span className="hidden sm:inline">Portfolio</span>
-            </a>
           </nav>
+          <a
+            href="/"
+            className="text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-navy hover:underline underline-offset-4"
+          >
+            ← <span className="hidden sm:inline">Portfolio</span>
+          </a>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 md:px-10">
-        <section className="pt-16 pb-16 md:pt-24 md:pb-20 max-w-2xl">
-          <h1 className="font-serif font-semibold text-5xl md:text-6xl leading-[1.05]">Websites</h1>
-          <p className="mt-6 text-lg leading-relaxed text-navy-soft">
-            Clean, considered websites for small businesses. These are sample sites for fictional businesses; client
-            projects will be added here as they launch.
-          </p>
+      <main>
+        <section className="px-3 md:px-6 pt-8 md:pt-12">
+          <h1 className="display text-navy leading-[0.82] tracking-[-0.02em] text-center whitespace-nowrap" style={{ fontSize: "var(--hero-size)" }}>
+            WEBSITES
+          </h1>
         </section>
+
+        <div className="mt-8 md:mt-12 border-y border-navy/25 overflow-hidden">
+          <div className="marquee flex w-max py-3 text-[11px] sm:text-[13px] font-mono tracking-[0.12em] uppercase text-navy">
+            {[0, 1].map((k) => (
+              <div key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
+                {["Websites", "Landing pages", "Small business", "Freelance", "Design", "Development"].map((t) => (
+                  <span key={t} className="flex items-center">
+                    <span className="px-6 sm:px-10">{t}</span>
+                    <span className="text-navy/60">✕</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <p className="mt-12 md:mt-16 mb-16 md:mb-20 max-w-xl text-lg leading-relaxed text-navy-soft">
+          Clean, considered websites for small businesses. These are sample sites for fictional businesses; client
+          projects will be added here as they launch.
+        </p>
 
         <section id="sample" className="scroll-mt-24 pb-24">
           <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-navy-soft mb-8">Sample websites</h2>
@@ -144,6 +166,7 @@ export default function Work() {
             </div>
           </div>
         </section>
+        </div>
       </main>
 
       <footer className="max-w-6xl mx-auto px-6 md:px-10 py-10 text-xs text-navy-soft">

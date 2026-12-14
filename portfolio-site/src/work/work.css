@@ -15,6 +15,7 @@
 
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
+  --font-display: "Archivo", "DM Sans", sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
@@ -30,5 +31,41 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     color-scheme: light;
+  }
+}
+
+/* Bold display heading, blocky pixel background and scrolling strip. */
+@layer base {
+  body {
+    background-color: #e3d3b4;
+    background-image: url("/work/pixels.png");
+    background-size: 600px 600px;
+  }
+  html {
+    background: #e3d3b4;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+}
+
+:root {
+  --hero-size: 14vw;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
   }
 }
