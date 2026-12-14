@@ -2,7 +2,7 @@
 
 /* Navy + beige theme, soft ivory page, white cards, navy navbar. */
 @theme inline {
-  --color-beige: #f1ead9; /* page background */
+  --color-beige: #f5f0e8; /* page background */
   --color-beige-deep: #e5dbc4;
   --color-paper: #fbf7ee; /* cards */
   --color-navy: #1b2a4a; /* text */
