@@ -37,12 +37,12 @@
 /* Bold display heading, blocky pixel background and scrolling strip. */
 @layer base {
   body {
-    background-color: #e3d3b4;
-    background-image: url("/work/pixels.png");
+    background-color: #1b2a4a;
+    background-image: url("/work/pixels-navy.png");
     background-size: 600px 600px;
   }
   html {
-    background: #e3d3b4;
+    background: #1b2a4a;
   }
 }
 
