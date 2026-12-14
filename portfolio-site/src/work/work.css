@@ -53,7 +53,7 @@
 }
 
 :root {
-  --hero-size: 14vw;
+  --hero-size: 11.5vw;
 }
 
 @keyframes marquee {
