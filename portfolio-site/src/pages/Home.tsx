@@ -138,7 +138,7 @@ export default function Home() {
         {/* ── HERO ── */}
         <section
           id="home"
-          className="min-h-[92vh] flex flex-col justify-center relative overflow-hidden pt-10 pb-16 lg:py-0"
+          className="min-h-[84vh] flex flex-col justify-center relative overflow-hidden pt-10 pb-16 lg:py-0"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center w-full max-w-7xl">
             {/* Left — name + tagline */}
@@ -289,7 +289,7 @@ export default function Home() {
         </div>
 
         {/* ── ABOUT ── */}
-        <section id="about" className="py-24 max-w-6xl mx-auto">
+        <section id="about" className="py-16 md:py-20 max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -356,7 +356,7 @@ export default function Home() {
         </section>
 
         {/* ── SKILLS ── */}
-        <section id="skills" className="py-24 max-w-6xl mx-auto relative">
+        <section id="skills" className="py-16 md:py-20 max-w-6xl mx-auto relative">
           <h2 className="text-3xl font-bold mb-12 font-mono text-center">{"System_Capabilities"}</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -391,9 +391,9 @@ export default function Home() {
         </section>
 
         {/* ── PROJECTS ── (cards come from src/data/projects.tsx) */}
-        <section id="projects" className="py-24 max-w-6xl mx-auto">
+        <section id="projects" className="py-16 md:py-20 max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold mb-12 font-mono text-center">{"Featured_Projects"}</h2>
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-8">
             {projects.map((p, i) => (
               <ProjectCard key={p.id} project={p} index={i} />
             ))}
@@ -401,7 +401,7 @@ export default function Home() {
         </section>
 
         {/* ── SPORTS ── */}
-        <section id="sports" className="py-24 max-w-6xl mx-auto">
+        <section id="sports" className="py-16 md:py-20 max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold mb-12 font-mono text-center">{"AFK_Activities"}</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -456,7 +456,7 @@ export default function Home() {
         </section>
 
         {/* ── CONTACT ── */}
-        <section id="contact" className="py-24 pb-32 max-w-6xl mx-auto">
+        <section id="contact" className="py-16 md:py-20 pb-24 max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
