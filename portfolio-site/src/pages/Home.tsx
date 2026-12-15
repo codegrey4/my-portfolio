@@ -255,7 +255,7 @@ export default function Home() {
 
               <a
                 href="/work/"
-                className="group hidden lg:block w-full max-w-sm rounded-xl overflow-hidden border border-border relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
+                className="group block w-full sm:max-w-sm rounded-xl overflow-hidden border border-border relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
               >
                 <img
                   src="/work/brewaura.webp"
@@ -463,11 +463,11 @@ export default function Home() {
             viewport={{ once: true }}
             className="max-w-3xl mx-auto text-center"
           >
-            <div className="group relative overflow-hidden rounded-3xl border border-border bg-card px-6 sm:px-10 py-14 md:py-16 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_28px_60px_-28px_rgba(0,0,0,0.8)]">
+            <div className="group relative overflow-hidden rounded-3xl border border-border bg-card px-5 sm:px-10 py-14 md:py-16 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_28px_60px_-28px_rgba(0,0,0,0.8)]">
             <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/25 blur-3xl transition-all duration-500 group-hover:bg-primary/40 group-hover:scale-125" />
             <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-primary/15 blur-3xl transition-all duration-500 group-hover:bg-primary/25 group-hover:scale-125" />
             <div className="relative">
-            <h2 className="text-3xl font-bold mb-6 font-mono">{"Initiate_Connection"}</h2>
+            <h2 className="text-[clamp(1.2rem,6.2vw,1.875rem)] font-bold mb-6 font-mono">{"Initiate_Connection"}</h2>
             <p className="text-muted-foreground mb-10">
               Ready to collaborate on the next big project? My inbox is open.
             </p>

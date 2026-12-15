@@ -92,7 +92,7 @@ export default function Work() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 backdrop-blur-sm bg-navy/70">
-        <div className="max-w-[1500px] mx-auto px-5 md:px-8 h-16 grid grid-cols-[auto_1fr_auto] items-center gap-3">
+        <div className="max-w-[1500px] mx-auto px-5 md:px-8 h-16 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
           <a
             href="/"
             aria-label="Khadija Shiraz, back to portfolio"
@@ -100,7 +100,7 @@ export default function Work() {
           >
             KS
           </a>
-          <nav className="flex items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige">
+          <nav className="flex items-center sm:justify-center gap-4 sm:gap-8 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige">
             {NAV.map(([label, id]) => (
               <a
                 key={id}
@@ -116,7 +116,7 @@ export default function Work() {
           </nav>
           <a
             href="/"
-            className="text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige hover:underline underline-offset-4"
+            className="shrink-0 text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige hover:underline underline-offset-4"
           >
             ← <span className="hidden sm:inline">Portfolio</span>
           </a>
