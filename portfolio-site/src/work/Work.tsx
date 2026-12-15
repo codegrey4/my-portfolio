@@ -137,7 +137,7 @@ export default function Work() {
                 {["Websites", "Landing pages", "Small business", "Freelance", "Design", "Development"].map((t) => (
                   <span key={t} className="flex items-center">
                     <span className="px-6 sm:px-10">{t}</span>
-                    <span className="text-beige/60">✕</span>
+                    <span className="text-beige/70 text-lg sm:text-xl leading-none">✦</span>
                   </span>
                 ))}
               </div>
