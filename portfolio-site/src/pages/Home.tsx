@@ -14,6 +14,7 @@ import {
   Github,
   ExternalLink,
   Play,
+  ArrowUpRight,
 } from "lucide-react";
 // Full-colour logos (MIT-licensed, from the Devicon set). Files live in src/assets/logos.
 import pythonLogo from "../assets/logos/python.svg";
@@ -189,6 +190,20 @@ export default function Home() {
                 Building worlds through code. Operating at the intersection of logical precision
                 and creative ambition. Ready to compile the future.
               </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.55, duration: 0.8 }}
+                className="mt-7"
+              >
+                <a
+                  href="/work/"
+                  className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-3 font-mono text-sm font-bold transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-12px_rgba(100,149,237,0.6)]"
+                >
+                  Get a website
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </motion.div>
             </motion.div>
 
             {/* Right — terminal card (now also shown on phones, below the name) */}
@@ -326,7 +341,7 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1, duration: 0.5 }}
-                    className="bg-card border border-border p-5 rounded-lg hover:border-primary/50 transition-colors group relative overflow-hidden"
+                    className="bg-card border border-border p-5 rounded-lg hover:border-primary/50 hover:-translate-y-2 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)] transition-[translate,box-shadow,border-color] duration-300 group relative overflow-hidden"
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <div className="text-primary mb-3 w-5 h-5">{stat.icon}</div>
@@ -371,7 +386,7 @@ export default function Home() {
                 transition={{ delay: i * 0.1, duration: 0.4 }}
                 className={`p-6 rounded-xl border ${
                   skill.learning ? "border-dashed border-primary/50 bg-primary/5" : "border-border bg-card"
-                } hover:shadow-[0_0_20px_rgba(100,149,237,0.1)] transition-all`}
+                } hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)] transition-[translate,box-shadow,border-color] duration-300`}
               >
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-center gap-3 h-10">
@@ -433,7 +448,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="group relative rounded-xl overflow-hidden border border-border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1"
+                className="group relative rounded-xl overflow-hidden border border-border hover:border-primary/40 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
               >
                 <div className="relative h-44 overflow-hidden">
                   <img
