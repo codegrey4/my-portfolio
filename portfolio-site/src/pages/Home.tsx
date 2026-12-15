@@ -126,7 +126,7 @@ export default function Home() {
             ))}
             <a
               href="/work/"
-              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-2 sm:px-2.5 py-1.5 rounded transition-colors duration-200 text-muted-foreground hover:text-foreground"
+              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#1b2a4a] border border-[#2f4672] transition-colors duration-200 text-[#dbe6f5] hover:bg-[#24386a] hover:text-white"
             >
               Websites ↗
             </a>
@@ -356,7 +356,7 @@ export default function Home() {
         </section>
 
         {/* ── SKILLS ── */}
-        <section id="skills" className="py-16 md:py-20 max-w-6xl mx-auto relative">
+        <section id="skills" className="py-16 md:py-20 max-w-6xl mx-auto isolate relative before:content-[''] before:absolute before:inset-y-0 before:left-1/2 before:-translate-x-1/2 before:w-screen before:-z-10 before:bg-[#1b2a4a]/40 before:border-y before:border-[#2f4672]/40">
           <h2 className="text-3xl font-bold mb-12 font-mono text-center">{"System_Capabilities"}</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -401,7 +401,7 @@ export default function Home() {
         </section>
 
         {/* ── SPORTS ── */}
-        <section id="sports" className="py-16 md:py-20 max-w-6xl mx-auto">
+        <section id="sports" className="py-16 md:py-20 max-w-6xl mx-auto isolate relative before:content-[''] before:absolute before:inset-y-0 before:left-1/2 before:-translate-x-1/2 before:w-screen before:-z-10 before:bg-[#1b2a4a]/40 before:border-y before:border-[#2f4672]/40">
           <h2 className="text-3xl font-bold mb-12 font-mono text-center">{"AFK_Activities"}</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
