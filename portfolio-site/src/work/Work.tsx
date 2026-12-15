@@ -100,7 +100,7 @@ export default function Work() {
           >
             KS
           </a>
-          <nav className="flex items-center sm:justify-center gap-3 sm:gap-8 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige">
+          <nav className="flex items-center sm:justify-center gap-3 sm:gap-8 py-4 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige">
             {NAV.map(([label, id]) => (
               <a
                 key={id}
