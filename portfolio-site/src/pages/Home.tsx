@@ -265,13 +265,21 @@ export default function Home() {
                 ))}
               </div>
 
-              <div className="hidden lg:block w-full max-w-sm rounded-xl overflow-hidden border border-border relative">
-                <img src="/revzone-car.jpeg" alt="RevZone sports car" className="w-full h-36 object-cover opacity-50" />
+              <a
+                href="/work/"
+                className="group hidden lg:block w-full max-w-sm rounded-xl overflow-hidden border border-border relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
+              >
+                <img
+                  src="/work/brewaura.webp"
+                  alt="Brew Aura, a sample café website"
+                  className="w-full h-36 object-cover opacity-70 transition-all duration-500 group-hover:opacity-90 group-hover:scale-105"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
-                <div className="absolute bottom-3 left-4 font-mono text-xs text-red-400">
-                  // RevZone — featured project
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-xs text-foreground [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
+                  <span>// Websites I build for small businesses</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
-              </div>
+              </a>
             </motion.div>
           </div>
         </section>
