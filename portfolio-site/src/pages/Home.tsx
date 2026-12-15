@@ -276,7 +276,7 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
                 <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-xs text-foreground [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
-                  <span>// Websites I build for small businesses</span>
+                  <span>// Need a website? See what I build →</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </a>
