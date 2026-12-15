@@ -309,8 +309,9 @@ export default function Home() {
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 Still leveling up as a dev: building things, picking up new languages, and having a
-                ton of fun turning random ideas into working projects. I believe the best code is
-                like a perfect fast-break: efficient, precise, and beautiful to watch.
+                ton of fun turning random ideas into working projects. I also build websites for
+                small businesses, clean, fast, and actually made to bring in customers. I believe
+                the best code is like a perfect fast-break: efficient, precise, and beautiful to watch.
               </p>
 
               <div className="grid grid-cols-2 gap-4 mt-8">
