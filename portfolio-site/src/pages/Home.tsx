@@ -162,27 +162,13 @@ export default function Home() {
               >
                 <span
                   className="block text-[clamp(2.8rem,14vw,5.5rem)] lg:text-[clamp(3rem,6.2vw,6rem)]"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #d1d5db 0%, #9ca3af 40%, #e5e7eb 70%, #6b7280 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                    letterSpacing: "-0.02em",
-                  }}
+                  style={{ color: "#eef2f6", letterSpacing: "-0.02em" }}
                 >
                   KHADIJA
                 </span>
                 <span
                   className="block text-[clamp(2.8rem,14vw,5.5rem)] lg:text-[clamp(3rem,6.2vw,6rem)]"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #93c5fd 0%, #60a5fa 35%, #a5b4fc 65%, #7dd3fc 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                    letterSpacing: "-0.02em",
-                  }}
+                  style={{ color: "transparent", WebkitTextStroke: "2px #8fb0cf", letterSpacing: "-0.02em" }}
                 >
                   SHIRAZ
                 </span>
@@ -287,6 +273,22 @@ export default function Home() {
             <ChevronDown className="w-4 h-4 animate-bounce" />
           </motion.a>
         </section>
+
+        {/* ── SCROLLING STRIP ── */}
+        <div className="-mx-4 md:-mx-8 border-y border-white/15 bg-background/50 overflow-hidden" aria-hidden="true">
+          <div className="marquee flex w-max py-3 font-mono text-[11px] sm:text-[13px] uppercase tracking-[0.14em] text-foreground/80">
+            {[0, 1].map((k) => (
+              <div key={k} className="flex shrink-0 items-center">
+                {["Developer", "Athlete", "Python", "SQL", "Problem solver", "Creative"].map((t) => (
+                  <span key={t} className="flex items-center">
+                    <span className="px-6 sm:px-10">{t}</span>
+                    <span className="text-primary">✱</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* ── ABOUT ── */}
         <section id="about" className="py-24 max-w-6xl mx-auto">
@@ -463,9 +465,9 @@ export default function Home() {
             viewport={{ once: true }}
             className="max-w-3xl mx-auto text-center"
           >
-            <div className="group relative overflow-hidden rounded-3xl border border-border bg-card px-6 sm:px-10 py-14 md:py-16 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_28px_60px_-28px_rgba(0,0,0,0.8)]">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl transition-all duration-500 group-hover:bg-primary/30 group-hover:scale-125" />
-            <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl transition-all duration-500 group-hover:bg-primary/20 group-hover:scale-125" />
+            <div className="group relative overflow-hidden rounded-3xl border border-[#2f4672] bg-[#1b2a4a] px-6 sm:px-10 py-14 md:py-16 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#6f93c4] hover:shadow-[0_28px_60px_-28px_rgba(0,0,0,0.8)]">
+            <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#6f93c4]/25 blur-3xl transition-all duration-500 group-hover:bg-[#6f93c4]/40 group-hover:scale-125" />
+            <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#6f93c4]/15 blur-3xl transition-all duration-500 group-hover:bg-[#6f93c4]/25 group-hover:scale-125" />
             <div className="relative">
             <h2 className="text-3xl font-bold mb-6 font-mono">{"Initiate_Connection"}</h2>
             <p className="text-muted-foreground mb-10">
@@ -486,7 +488,7 @@ export default function Home() {
                   key={c.label}
                   href={c.href}
                   {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-background border border-primary/50 text-primary font-mono font-bold rounded hover:border-primary hover:bg-primary/10 transition-colors group"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#121a2e] border border-[#6f93c4]/60 text-[#c7d8e8] font-mono font-bold rounded hover:border-primary hover:bg-primary/10 transition-colors group"
                 >
                   {c.icon}
                   {c.label}
