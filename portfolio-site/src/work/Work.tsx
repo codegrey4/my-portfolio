@@ -116,7 +116,7 @@ export default function Work() {
           </nav>
           <a
             href="/"
-            className="shrink-0 text-[10px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige hover:underline underline-offset-4"
+            className="shrink-0 text-[10px] sm:text-[13px] font-mono tracking-[0.1em] uppercase rounded-full bg-beige text-navy px-3 py-1.5 transition-all duration-300 hover:bg-white hover:-translate-y-0.5"
           >
             ← Portfolio
           </a>
