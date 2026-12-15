@@ -126,7 +126,7 @@ export default function Home() {
             ))}
             <a
               href="/work/"
-              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-2 sm:px-2.5 py-1.5 rounded transition-colors duration-200 text-muted-foreground hover:text-foreground"
+              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#1b2a4a] border border-[#2f4672] transition-colors duration-200 text-[#dbe6f5] hover:bg-[#24386a] hover:text-white"
             >
               Websites ↗
             </a>
