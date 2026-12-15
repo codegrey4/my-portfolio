@@ -5,7 +5,6 @@ import {
   Gamepad2,
   Trophy,
   Mail,
-  ChevronDown,
   Activity,
   Crosshair,
   Zap,
@@ -275,18 +274,6 @@ export default function Home() {
               </div>
             </motion.div>
           </div>
-
-          <motion.a
-            href="#about"
-            onClick={(e) => scrollTo(e, "#about")}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="absolute bottom-3 left-4 text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 font-mono text-xs"
-          >
-            <span>SCROLL_TO_INITIALIZE</span>
-            <ChevronDown className="w-4 h-4 animate-bounce" />
-          </motion.a>
         </section>
 
         {/* ── SCROLLING STRIP ── */}
