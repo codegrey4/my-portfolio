@@ -41,8 +41,6 @@ const SPORTS_IMAGES = [
   "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
 ];
 
-const HERO_BG =
-  "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1600&q=60";
 
 const ABOUT_IMG =
   "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80";
@@ -142,11 +140,6 @@ export default function Home() {
           id="home"
           className="min-h-[92vh] flex flex-col justify-center relative overflow-hidden pt-10 pb-16 lg:py-0"
         >
-          <div className="absolute inset-0 z-[-1]">
-            <img src={HERO_BG} alt="" className="w-full h-full object-cover opacity-10" />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background"></div>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center w-full max-w-7xl">
             {/* Left — name + tagline */}
             <motion.div
@@ -163,31 +156,32 @@ export default function Home() {
                 </span>
               </div>
 
-              <h1 className="leading-none mb-6" style={{ fontFamily: "'Black Ops One', sans-serif" }}>
+              <h1
+                className="leading-[0.9] mb-6"
+                style={{ fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" }}
+              >
                 <span
-                  className="block"
+                  className="block text-[clamp(2.8rem,14vw,5.5rem)] lg:text-[clamp(3rem,6.2vw,6rem)]"
                   style={{
-                    fontSize: "clamp(3.5rem, 9vw, 8rem)",
                     background:
                       "linear-gradient(135deg, #d1d5db 0%, #9ca3af 40%, #e5e7eb 70%, #6b7280 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
-                    letterSpacing: "0.03em",
+                    letterSpacing: "-0.02em",
                   }}
                 >
                   KHADIJA
                 </span>
                 <span
-                  className="block"
+                  className="block text-[clamp(2.8rem,14vw,5.5rem)] lg:text-[clamp(3rem,6.2vw,6rem)]"
                   style={{
-                    fontSize: "clamp(3.5rem, 9vw, 8rem)",
                     background:
                       "linear-gradient(135deg, #93c5fd 0%, #60a5fa 35%, #a5b4fc 65%, #7dd3fc 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
-                    letterSpacing: "0.03em",
+                    letterSpacing: "-0.02em",
                   }}
                 >
                   SHIRAZ
