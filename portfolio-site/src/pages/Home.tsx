@@ -253,18 +253,6 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="flex gap-3 flex-wrap lg:justify-end">
-                {[
-                  { label: "Python", color: "text-blue-400 border-blue-400/30 bg-blue-400/5" },
-                  { label: TYPING_SPEED, color: "text-green-400 border-green-400/30 bg-green-400/5" },
-                  { label: "Software Dev", color: "text-primary border-primary/30 bg-primary/5" },
-                ].map((b) => (
-                  <span key={b.label} className={`text-xs font-mono px-3 py-1.5 rounded-full border ${b.color}`}>
-                    {b.label}
-                  </span>
-                ))}
-              </div>
-
               <a
                 href="/work/"
                 className="group hidden lg:block w-full max-w-sm rounded-xl overflow-hidden border border-border relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
