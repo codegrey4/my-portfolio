@@ -203,7 +203,7 @@ export default function Work() {
       </main>
 
       <footer className="max-w-6xl mx-auto px-6 md:px-10 py-10 text-xs text-beige/60">
-        © {new Date().getFullYear()} Khadija Shiraz
+        Khadija Shiraz © {new Date().getFullYear()}
       </footer>
     </div>
   );

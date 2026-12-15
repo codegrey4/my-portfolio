@@ -502,7 +502,7 @@ export default function Home() {
       {/* ── FOOTER ── */}
       <footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm py-8 text-center">
         <div className="container mx-auto px-6 font-mono text-sm text-muted-foreground">
-          <p className="mb-2">KHADIJA SHIRAZ © 2026</p>
+          <p className="mb-2">Khadija Shiraz © {new Date().getFullYear()}</p>
           <p className="opacity-50">{"// End of file"}</p>
         </div>
       </footer>
