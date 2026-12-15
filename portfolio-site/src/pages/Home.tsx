@@ -282,7 +282,7 @@ export default function Home() {
                 {["Developer", "Athlete", "Python", "SQL", "Problem solver", "Creative"].map((t) => (
                   <span key={t} className="flex items-center">
                     <span className="px-6 sm:px-10">{t}</span>
-                    <span className="text-primary">✱</span>
+                    <span className="text-primary text-lg sm:text-xl leading-none">✦</span>
                   </span>
                 ))}
               </div>
@@ -326,7 +326,7 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1, duration: 0.5 }}
-                    className="bg-card border border-border p-5 rounded-lg hover:border-primary/50 transition-colors group relative overflow-hidden"
+                    className="bg-black/55 backdrop-blur-md border border-white/10 p-5 rounded-lg hover:border-primary/50 transition-colors group relative overflow-hidden"
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <div className="text-primary mb-3 w-5 h-5">{stat.icon}</div>
@@ -370,7 +370,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.4 }}
                 className={`p-6 rounded-xl border ${
-                  skill.learning ? "border-dashed border-primary/50 bg-primary/5" : "border-border bg-card"
+                  skill.learning ? "border-dashed border-primary/50 bg-primary/5" : "border-white/10 bg-black/55 backdrop-blur-md"
                 } hover:shadow-[0_0_20px_rgba(100,149,237,0.1)] transition-all`}
               >
                 <div className="flex justify-between items-start mb-4">
@@ -443,7 +443,7 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent to-card"></div>
                 </div>
-                <div className="p-6 bg-card">
+                <div className="p-6 bg-black/55 backdrop-blur-md">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
                       {item.icon}
@@ -465,9 +465,9 @@ export default function Home() {
             viewport={{ once: true }}
             className="max-w-3xl mx-auto text-center"
           >
-            <div className="group relative overflow-hidden rounded-3xl border border-[#2f4672] bg-[#1b2a4a] px-6 sm:px-10 py-14 md:py-16 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#6f93c4] hover:shadow-[0_28px_60px_-28px_rgba(0,0,0,0.8)]">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#6f93c4]/25 blur-3xl transition-all duration-500 group-hover:bg-[#6f93c4]/40 group-hover:scale-125" />
-            <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#6f93c4]/15 blur-3xl transition-all duration-500 group-hover:bg-[#6f93c4]/25 group-hover:scale-125" />
+            <div className="group relative overflow-hidden rounded-3xl border border-primary/30 bg-black/60 backdrop-blur-md px-6 sm:px-10 py-14 md:py-16 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_28px_60px_-28px_rgba(0,0,0,0.8)]">
+            <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/25 blur-3xl transition-all duration-500 group-hover:bg-primary/40 group-hover:scale-125" />
+            <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-primary/15 blur-3xl transition-all duration-500 group-hover:bg-primary/25 group-hover:scale-125" />
             <div className="relative">
             <h2 className="text-3xl font-bold mb-6 font-mono">{"Initiate_Connection"}</h2>
             <p className="text-muted-foreground mb-10">
@@ -488,7 +488,7 @@ export default function Home() {
                   key={c.label}
                   href={c.href}
                   {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#121a2e] border border-[#6f93c4]/60 text-[#c7d8e8] font-mono font-bold rounded hover:border-primary hover:bg-primary/10 transition-colors group"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-black/50 border border-primary/50 text-primary font-mono font-bold rounded hover:border-primary hover:bg-primary/10 transition-colors group"
                 >
                   {c.icon}
                   {c.label}
@@ -566,7 +566,7 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className={`relative rounded-2xl border bg-card overflow-hidden transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 ${a.card}`}
+      className={`relative rounded-2xl border bg-black/55 backdrop-blur-md overflow-hidden transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 ${a.card}`}
     >
       <div className={`h-1 w-full ${a.bar}`}></div>
 
