@@ -20,7 +20,7 @@ export const work: WorkItem[] = [
     type: "Sample",
     category: "Café · Dubai",
     description:
-      "A one-page site for a fictional specialty coffee shop: menu, gallery and story sections with a warm, unhurried feel.",
+      "Café website",
     tech: ["HTML", "CSS", "JavaScript"],
     live: "https://brewaura-cafe.vercel.app",
     github: "https://github.com/codegrey4/brew-aura",
@@ -32,8 +32,8 @@ export const work: WorkItem[] = [
     type: "Sample",
     category: "Salon · Dubai",
     description:
-      "A concept site for a fictional ladies' salon: services menu with filters, offers, gallery, reviews carousel, a map of three locations, and an English / Arabic toggle.",
-    tech: ["HTML", "CSS", "JavaScript", "Leaflet"],
+      "Ladies' salon website",
+    tech: ["HTML", "CSS", "JavaScript"],
     live: "https://avera-ladies-salon.vercel.app",
     github: "https://github.com/codegrey4/avera-salon",
     image: "/work/avera.webp",
