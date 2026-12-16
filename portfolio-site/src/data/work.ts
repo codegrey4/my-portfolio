@@ -34,6 +34,7 @@ export const work: WorkItem[] = [
     description:
       "A concept site for a fictional ladies' salon: services menu with filters, offers, gallery, reviews carousel, a map of three locations, and an English / Arabic toggle.",
     tech: ["HTML", "CSS", "JavaScript", "Leaflet"],
+    live: "https://avera-ladies-salon.vercel.app",
     github: "https://github.com/codegrey4/avera-salon",
     image: "/work/avera.webp",
   },
