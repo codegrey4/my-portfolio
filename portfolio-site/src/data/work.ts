@@ -26,6 +26,17 @@ export const work: WorkItem[] = [
     github: "https://github.com/codegrey4/brew-aura",
     image: "/work/brewaura.webp",
   },
+  {
+    id: "avera",
+    name: "AVÈRA",
+    type: "Sample",
+    category: "Salon · Dubai",
+    description:
+      "A concept site for a fictional ladies' salon: services menu with filters, offers, gallery, reviews carousel, a map of three locations, and an English / Arabic toggle.",
+    tech: ["HTML", "CSS", "JavaScript", "Leaflet"],
+    github: "https://github.com/codegrey4/avera-salon",
+    image: "/work/avera.webp",
+  },
 ];
 
 // WhatsApp contact for the "Get in touch" button. Number: country code + number, digits only (no + or spaces).
