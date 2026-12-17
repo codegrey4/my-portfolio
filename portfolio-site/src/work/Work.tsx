@@ -197,7 +197,7 @@ export default function Work() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-8 rounded-full bg-tan text-beige px-7 py-3 text-sm font-medium transition-all duration-300 hover:bg-navy hover:text-beige hover:scale-105"
+                className="inline-flex items-center gap-1.5 mt-8 rounded-full bg-navy text-beige px-7 py-3 text-sm font-medium transition-all duration-300 hover:bg-[#24386a] hover:text-white hover:scale-105"
               >
                 Get in touch on WhatsApp{" "}
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
