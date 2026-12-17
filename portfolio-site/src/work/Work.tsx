@@ -3,42 +3,47 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { work, whatsappLink, type WorkItem } from "../data/work";
 
 function Card({ item }: { item: WorkItem }) {
+  const t = item.theme;
   return (
-    <article className="group flex flex-col rounded-2xl border border-line bg-paper overflow-hidden transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_26px_50px_-22px_rgba(0,0,0,0.7)]">
-      <div className="aspect-[2/1] bg-beige-deep border-b border-line overflow-hidden">
+    <article
+      className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_26px_50px_-22px_rgba(0,0,0,0.7)]"
+      style={{ background: t.bg, border: `1px solid ${t.line}` }}
+    >
+      <div className="aspect-[5/2] sm:aspect-[3/1] overflow-hidden" style={{ background: t.tag, borderBottom: `1px solid ${t.line}` }}>
         {item.image ? (
           <img
             src={item.image}
             alt={`${item.name} website screenshot`}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-[50%_22%]"
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center font-serif text-5xl text-navy/25">
+          <div className="w-full h-full flex items-center justify-center font-serif text-5xl" style={{ color: t.soft }}>
             {item.name}
           </div>
         )}
       </div>
 
-      <div className="flex flex-col flex-1 p-5 sm:p-6">
-        <h2 className="font-serif font-semibold text-2xl text-wood">{item.name}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-wood-soft">{item.description}</p>
+      <div className="flex flex-col flex-1 p-4 sm:p-5">
+        <h2 className="font-serif font-semibold text-xl sm:text-2xl" style={{ color: t.text }}>{item.name}</h2>
+        <p className="mt-1.5 text-sm leading-relaxed" style={{ color: t.soft }}>{item.description}</p>
 
-        <ul className="mt-4 mb-6 flex flex-wrap gap-2">
-          {item.tech.map((t) => (
-            <li key={t} className="text-xs rounded-full bg-beige-deep px-3 py-1 text-wood">
-              {t}
+        <ul className="mt-3 mb-4 flex flex-wrap gap-2">
+          {item.tech.map((tech) => (
+            <li key={tech} className="text-xs rounded-full px-3 py-1" style={{ background: t.tag, color: t.text }}>
+              {tech}
             </li>
           ))}
         </ul>
 
-        <div className="mt-auto pt-5 border-t border-line flex flex-wrap gap-3">
+        <div className="mt-auto pt-4 flex flex-wrap gap-3" style={{ borderTop: `1px solid ${t.line}` }}>
           {item.live && (
             <a
               href={item.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-tan text-beige px-4 py-2 text-[13px] font-medium hover:brightness-95 transition"
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium hover:brightness-110 transition"
+              style={{ background: t.accent, color: t.accentText }}
             >
               View live site <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -48,7 +53,8 @@ function Card({ item }: { item: WorkItem }) {
               href={item.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-wood/30 text-wood px-4 py-2 text-[13px] font-medium hover:border-wood transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition-opacity hover:opacity-70"
+              style={{ border: `1px solid ${t.text}55`, color: t.text }}
             >
               <Github className="w-4 h-4" /> Code
             </a>
