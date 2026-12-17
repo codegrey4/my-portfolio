@@ -36,7 +36,7 @@ export const work: WorkItem[] = [
     tech: ["HTML", "CSS", "JavaScript"],
     live: "https://brewaura-cafe.vercel.app",
     github: "https://github.com/codegrey4/brew-aura",
-    image: "/work/brewaura.webp",
+    image: "/work/brewaura-thumb.webp",
     theme: { bg: "#F5EFE3", line: "#E3D3B5", text: "#4A2F1C", soft: "#7A5C45", tag: "#E8DAC0", accent: "#8A5A36", accentText: "#FBF4E8" },
   },
   {
