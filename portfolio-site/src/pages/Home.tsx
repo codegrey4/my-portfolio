@@ -462,7 +462,7 @@ export default function Home() {
                 { label: "Gmail", href: "mailto:khadijashiraz454@gmail.com", icon: <Mail className="w-5 h-5" /> },
                 {
                   label: "LinkedIn",
-                  href: "https://www.linkedin.com/in/khadija-s-620689362",
+                  href: "https://www.linkedin.com/in/khadija-s",
                   icon: <Linkedin className="w-5 h-5" />,
                 },
                 { label: "GitHub", href: "https://github.com/codegrey4", icon: <Github className="w-5 h-5" /> },
