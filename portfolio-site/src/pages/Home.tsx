@@ -486,7 +486,7 @@ export default function Home() {
 
       {/* ── FOOTER ── */}
       <footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm py-8">
-        <div className="max-w-6xl mx-auto px-6 md:px-8 flex items-center justify-between gap-4 font-mono text-sm text-muted-foreground">
+        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 flex items-center justify-between gap-4 font-mono text-sm text-muted-foreground">
           <p className="opacity-50">{"// End of file"}</p>
           <p>© {new Date().getFullYear()} Khadija Shiraz</p>
         </div>
