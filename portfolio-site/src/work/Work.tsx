@@ -130,18 +130,17 @@ export default function Work() {
       </header>
 
       <main>
-        <section className="px-3 md:px-6 pt-8 md:pt-12">
+        <section className="px-3 md:px-6 min-h-[calc(100svh-4rem)] flex flex-col justify-center pb-10 md:pb-16">
           <h1 className="display text-beige leading-[0.82] tracking-[-0.02em] text-center whitespace-nowrap" style={{ fontSize: "var(--hero-size)" }}>
             WEBSITES
           </h1>
+          <p className="mt-8 md:mt-10 max-w-xl mx-auto text-center text-lg leading-relaxed text-beige/75">
+            Clean, considered websites for small businesses. These are sample sites for fictional businesses; client
+            projects will be added here as they launch.
+          </p>
         </section>
 
-
         <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <p className="mt-8 md:mt-10 mb-16 md:mb-20 max-w-xl mx-auto text-center text-lg leading-relaxed text-beige/75">
-          Clean, considered websites for small businesses. These are sample sites for fictional businesses; client
-          projects will be added here as they launch.
-        </p>
 
         <section id="sample" className="scroll-mt-24 pb-24">
           <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-8">Sample websites</h2>
