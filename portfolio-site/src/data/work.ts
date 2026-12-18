@@ -37,7 +37,7 @@ export const work: WorkItem[] = [
     live: "https://brewaura-cafe.vercel.app",
     github: "https://github.com/codegrey4/brew-aura",
     image: "/work/brewaura-thumb.webp",
-    theme: { bg: "#F5EFE3", line: "#E3D3B5", text: "#4A2F1C", soft: "#7A5C45", tag: "#E8DAC0", accent: "#8A5A36", accentText: "#FBF4E8" },
+    theme: { bg: "#F5F0E8", line: "#E3D3B5", text: "#4A2F1C", soft: "#7A5C45", tag: "#E8DAC0", accent: "#8A5A36", accentText: "#FBF4E8" },
   },
   {
     id: "avera",
@@ -50,7 +50,7 @@ export const work: WorkItem[] = [
     live: "https://avera-ladies-salon.vercel.app",
     github: "https://github.com/codegrey4/avera-salon",
     image: "/work/avera.webp",
-    theme: { bg: "#F6F3EC", line: "#DDE5D8", text: "#26302B", soft: "#5E6B62", tag: "#E3EADF", accent: "#4F6B5A", accentText: "#FCFBF7" },
+    theme: { bg: "#F5F0E8", line: "#DDE5D8", text: "#26302B", soft: "#5E6B62", tag: "#E3EADF", accent: "#4F6B5A", accentText: "#FCFBF7" },
   },
 ];
 
