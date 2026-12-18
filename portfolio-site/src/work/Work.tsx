@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
 import { work, whatsappLink, type WorkItem } from "../data/work";
 
 function Card({ item }: { item: WorkItem }) {
@@ -97,8 +97,8 @@ export default function Work() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-50 backdrop-blur-sm bg-navy/70">
-        <div className="max-w-[1500px] mx-auto px-4 md:px-8 h-16 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-3">
+      <header className="sticky top-0 z-50 border-b-2 border-beige backdrop-blur-sm bg-navy/70">
+        <div className="w-full px-4 md:px-8 h-16 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-3">
           <a
             href="/"
             aria-label="Khadija Shiraz, back to portfolio"
@@ -138,9 +138,30 @@ export default function Work() {
             Clean, considered websites for small businesses. These are sample sites for fictional businesses; client
             projects will be added here as they launch.
           </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#sample"
+              className="inline-flex items-center gap-1.5 rounded-full bg-beige text-navy px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-white hover:scale-105"
+            >
+              See samples <ArrowDown className="w-4 h-4" />
+            </a>
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-beige/50 text-beige px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-beige/10 hover:border-beige hover:scale-105"
+            >
+              WhatsApp me <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
         </section>
 
         <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <div className="flex items-center gap-4 pb-16 md:pb-20 text-beige/50" aria-hidden="true">
+          <span className="h-px flex-1 bg-beige/25" />
+          <span className="text-lg leading-none">✦</span>
+          <span className="h-px flex-1 bg-beige/25" />
+        </div>
 
         <section id="sample" className="scroll-mt-24 pb-24">
           <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-8">Sample websites</h2>
