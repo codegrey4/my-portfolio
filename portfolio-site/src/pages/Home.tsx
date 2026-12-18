@@ -448,12 +448,12 @@ export default function Home() {
             viewport={{ once: true }}
             className="max-w-3xl mx-auto text-center"
           >
-            <div className="group relative overflow-hidden rounded-3xl border border-border bg-card px-5 sm:px-10 py-14 md:py-16 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_28px_60px_-28px_rgba(0,0,0,0.8)]">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/25 blur-3xl transition-all duration-500 group-hover:bg-primary/40 group-hover:scale-125" />
-            <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-primary/15 blur-3xl transition-all duration-500 group-hover:bg-primary/25 group-hover:scale-125" />
+            <div className="group relative overflow-hidden rounded-3xl bg-primary text-white px-5 sm:px-10 py-14 md:py-16 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_32px_60px_-28px_rgba(0,0,0,0.9)]">
+            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#dbe6f5]/20 transition-transform duration-500 group-hover:scale-110" />
+            <div className="pointer-events-none absolute -bottom-28 -left-20 h-56 w-56 rounded-full bg-[#8fb0cf]/45 transition-transform duration-500 group-hover:scale-110" />
             <div className="relative">
             <h2 className="text-[clamp(1.2rem,6.2vw,1.875rem)] font-bold mb-6 font-mono">{"Initiate_Connection"}</h2>
-            <p className="text-muted-foreground mb-10">
+            <p className="text-white/75 mb-10">
               Ready to collaborate on the next big project? My inbox is open.
             </p>
 
@@ -471,7 +471,7 @@ export default function Home() {
                   key={c.label}
                   href={c.href}
                   {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-background border border-primary/50 text-primary font-mono font-bold rounded hover:border-primary hover:bg-primary/10 transition-colors group"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#eef2f6] text-[#121316] font-mono font-bold rounded-full hover:bg-white hover:scale-105 transition-all group"
                 >
                   {c.icon}
                   {c.label}
