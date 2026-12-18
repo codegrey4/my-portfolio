@@ -134,9 +134,9 @@ export default function Work() {
           <h1 className="display text-beige leading-[0.82] tracking-[-0.02em] text-center whitespace-nowrap" style={{ fontSize: "var(--hero-size)" }}>
             WEBSITES
           </h1>
-          <p className="mt-8 md:mt-10 max-w-xl mx-auto text-center text-lg leading-relaxed text-beige/75">
-            Clean, considered websites for small businesses. These are sample sites for fictional businesses; client
-            projects will be added here as they launch.
+          <p className="mt-8 md:mt-10 max-w-2xl mx-auto text-center text-lg leading-relaxed text-beige/75">
+            <span className="block">I build clean, fast websites for small businesses.</span>
+            <span className="block">Browse the samples below, then let's build yours.</span>
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
