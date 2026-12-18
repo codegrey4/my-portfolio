@@ -156,15 +156,15 @@ export default function Work() {
           </div>
         </section>
 
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <div className="flex items-center gap-4 pb-16 md:pb-20 text-beige/50" aria-hidden="true">
+        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8">
+        <div className="flex items-center gap-4 text-beige/50 text-beige/50" aria-hidden="true">
           <span className="h-px flex-1 bg-beige/25" />
           <span className="text-lg leading-none">✦</span>
           <span className="h-px flex-1 bg-beige/25" />
         </div>
 
-        <section id="sample" className="scroll-mt-24 pb-24">
-          <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-8">Sample websites</h2>
+        <section id="sample" className="scroll-mt-24 py-16 md:py-20">
+          <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-10">Sample websites</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
             {work
               .filter((w) => w.type === "Sample")
@@ -174,8 +174,8 @@ export default function Work() {
           </div>
         </section>
 
-        <section id="client" className="scroll-mt-24 pb-28">
-          <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-8">Client work</h2>
+        <section id="client" className="scroll-mt-24 py-16 md:py-20">
+          <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-10">Client work</h2>
           {work.some((w) => w.type === "Client") ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
               {work
@@ -192,7 +192,7 @@ export default function Work() {
           )}
         </section>
 
-        <section id="contact" className="scroll-mt-24 pb-28">
+        <section id="contact" className="scroll-mt-24 py-16 md:py-20 pb-24">
           <div className="group relative overflow-hidden max-w-3xl mx-auto rounded-3xl bg-[#4d6a8f] text-white px-6 sm:px-10 py-14 md:py-16 text-center transition-all duration-300 ease-out hover:-translate-y-1.5 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.6)] hover:shadow-[0_32px_60px_-28px_rgba(0,0,0,0.7)]">
             <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#dbe6f5]/20 transition-transform duration-500 group-hover:scale-110" />
             <div className="pointer-events-none absolute -bottom-28 -left-20 h-56 w-56 rounded-full bg-[#8fb0cf]/45 transition-transform duration-500 group-hover:scale-110" />
@@ -214,7 +214,7 @@ export default function Work() {
         </div>
       </main>
 
-      <footer className="max-w-6xl mx-auto px-6 md:px-10 py-10 text-sm text-beige/60 text-right">
+      <footer className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 py-8 text-sm text-beige/60 text-right">
         © {new Date().getFullYear()} Khadija Shiraz
       </footer>
     </div>
