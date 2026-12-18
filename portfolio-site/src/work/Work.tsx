@@ -138,7 +138,7 @@ export default function Work() {
 
 
         <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <p className="mt-12 md:mt-16 mb-16 md:mb-20 max-w-xl text-lg leading-relaxed text-beige/75">
+        <p className="mt-8 md:mt-10 mb-16 md:mb-20 max-w-xl mx-auto text-center text-lg leading-relaxed text-beige/75">
           Clean, considered websites for small businesses. These are sample sites for fictional businesses; client
           projects will be added here as they launch.
         </p>
