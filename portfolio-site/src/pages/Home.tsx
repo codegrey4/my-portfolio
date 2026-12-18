@@ -485,10 +485,10 @@ export default function Home() {
       </main>
 
       {/* ── FOOTER ── */}
-      <footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm py-8 text-center">
-        <div className="container mx-auto px-6 font-mono text-sm text-muted-foreground">
-          <p className="mb-2">Khadija Shiraz © {new Date().getFullYear()}</p>
+      <footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm py-8">
+        <div className="max-w-6xl mx-auto px-6 md:px-8 flex items-center justify-between gap-4 font-mono text-sm text-muted-foreground">
           <p className="opacity-50">{"// End of file"}</p>
+          <p>© {new Date().getFullYear()} Khadija Shiraz</p>
         </div>
       </footer>
     </div>

@@ -194,8 +194,8 @@ export default function Work() {
         </div>
       </main>
 
-      <footer className="max-w-6xl mx-auto px-6 md:px-10 py-10 text-xs text-beige/60">
-        Khadija Shiraz © {new Date().getFullYear()}
+      <footer className="max-w-6xl mx-auto px-6 md:px-10 py-10 text-sm text-beige/60 text-right">
+        © {new Date().getFullYear()} Khadija Shiraz
       </footer>
     </div>
   );
