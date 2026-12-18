@@ -136,20 +136,6 @@ export default function Work() {
           </h1>
         </section>
 
-        <div className="mt-8 md:mt-12 border-y border-beige/25 overflow-hidden">
-          <div className="marquee flex w-max py-3 text-[11px] sm:text-[13px] font-mono tracking-[0.12em] uppercase text-beige">
-            {[0, 1].map((k) => (
-              <div key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
-                {["Websites", "Landing pages", "Small business", "Freelance", "Design", "Development"].map((t) => (
-                  <span key={t} className="flex items-center">
-                    <span className="px-6 sm:px-10">{t}</span>
-                    <span className="text-beige/70 text-lg sm:text-xl leading-none">✦</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
 
         <div className="max-w-6xl mx-auto px-6 md:px-10">
         <p className="mt-12 md:mt-16 mb-16 md:mb-20 max-w-xl text-lg leading-relaxed text-beige/75">

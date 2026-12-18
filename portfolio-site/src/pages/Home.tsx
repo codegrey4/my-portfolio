@@ -272,21 +272,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── SCROLLING STRIP ── */}
-        <div className="-mx-4 md:-mx-8 border-y border-white/15 bg-background/50 overflow-hidden" aria-hidden="true">
-          <div className="marquee flex w-max py-3 font-mono text-[11px] sm:text-[13px] uppercase tracking-[0.14em] text-foreground/80">
-            {[0, 1].map((k) => (
-              <div key={k} className="flex shrink-0 items-center">
-                {["Developer", "Athlete", "Python", "SQL", "Problem solver", "Creative"].map((t) => (
-                  <span key={t} className="flex items-center">
-                    <span className="px-6 sm:px-10">{t}</span>
-                    <span className="text-primary text-lg sm:text-xl leading-none">✦</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* ── ABOUT ── */}
         <section id="about" className="py-16 md:py-20 max-w-6xl mx-auto">
