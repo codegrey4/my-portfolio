@@ -5,10 +5,10 @@
   --color-beige: #f5f0e8; /* page background */
   --color-beige-deep: #e5dbc4;
   --color-paper: #fbf7ee; /* cards */
-  --color-navy: #1b2a4a; /* text */
+  --color-navy: #131a33; /* text */
   --color-navy-soft: #52607a;
   --color-line: #e2d9c5;
-  --color-primary: #1b2a4a; /* navy, buttons */
+  --color-primary: #131a33; /* navy, buttons */
   --color-wood: #5c3519; /* card text, matches the sign board in the picture */
   --color-wood-soft: #7d6048;
   --color-tan: #6b4a32; /* "View live site" button */
@@ -37,10 +37,10 @@
 /* Bold display heading, blocky pixel background and scrolling strip. */
 @layer base {
   body {
-    background-color: #1b2a4a;
+    background-color: #131a33;
   }
   html {
-    background: #1b2a4a;
+    background: #131a33;
   }
 }
 
