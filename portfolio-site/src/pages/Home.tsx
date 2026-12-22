@@ -14,6 +14,8 @@ import {
   ExternalLink,
   Play,
   ArrowUpRight,
+  Menu,
+  X,
 } from "lucide-react";
 // Full-colour logos (MIT-licensed, from the Devicon set). Files live in src/assets/logos.
 import pythonLogo from "../assets/logos/python.svg";
@@ -69,6 +71,7 @@ const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -102,36 +105,63 @@ export default function Home() {
         <nav className="w-full px-4 md:px-8 h-16 flex items-center justify-between gap-2">
           <a
             href="#home"
-            onClick={(e) => scrollTo(e, "#home")}
+            onClick={(e) => { setMenuOpen(false); scrollTo(e, "#home"); }}
             aria-label="KS, back to top"
             className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-serif font-bold text-lg shrink-0 hover:opacity-90 transition-opacity"
           >
             KS
           </a>
 
-          <div className="flex items-center gap-1 sm:gap-3 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="hidden md:flex items-center gap-3">
+              {navItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(e) => scrollTo(e, item.href)}
+                  className={`whitespace-nowrap text-[13px] font-mono uppercase tracking-[0.1em] px-2.5 py-1.5 rounded transition-colors duration-200 ${
+                    activeSection === item.href.slice(1)
+                      ? "text-primary bg-primary/10 border-b-2 border-primary"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {item.name}
+                </a>
+              ))}
+            </div>
+            <a
+              href="/work/"
+              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-3 py-1.5 rounded-full bg-[#1b2a4a] border border-[#2f4672] transition-colors duration-200 text-[#dbe6f5] hover:bg-[#24386a] hover:text-white"
+            >
+              Websites ↗
+            </a>
+            <button
+              type="button"
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-border/60 text-foreground"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </nav>
+        {menuOpen && (
+          <div className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur-md px-4 py-3 flex flex-col">
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                onClick={(e) => scrollTo(e, item.href)}
-                className={`whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-2 sm:px-2.5 py-1.5 rounded transition-colors duration-200 ${
-                  activeSection === item.href.slice(1)
-                    ? "text-primary bg-primary/10 border-b-2 border-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                onClick={(e) => { setMenuOpen(false); scrollTo(e, item.href); }}
+                className={`font-mono text-sm uppercase tracking-[0.1em] py-3 ${
+                  activeSection === item.href.slice(1) ? "text-primary" : "text-muted-foreground"
                 }`}
               >
                 {item.name}
               </a>
             ))}
-            <a
-              href="/work/"
-              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#1b2a4a] border border-[#2f4672] transition-colors duration-200 text-[#dbe6f5] hover:bg-[#24386a] hover:text-white"
-            >
-              Websites ↗
-            </a>
           </div>
-        </nav>
+        )}
       </header>
 
       <main className="w-full px-4 md:px-8 pt-16">
@@ -486,7 +516,7 @@ export default function Home() {
 
       {/* ── FOOTER ── */}
       <footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm py-8">
-        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 flex items-center justify-between gap-4 font-mono text-sm text-muted-foreground">
+        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 font-mono text-sm text-muted-foreground">
           <p className="opacity-50">{"// End of file"}</p>
           <p>© {new Date().getFullYear()} Khadija Shiraz</p>
         </div>

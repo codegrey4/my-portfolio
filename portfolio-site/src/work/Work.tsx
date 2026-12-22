@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Menu, X } from "lucide-react";
 import { work, whatsappLink, type WorkItem } from "../data/work";
 
 function Card({ item }: { item: WorkItem }) {
@@ -67,12 +67,12 @@ function Card({ item }: { item: WorkItem }) {
 
 const NAV = [
   ["Sample", "sample"],
-  ["Client", "client"],
   ["Contact", "contact"],
 ] as const;
 
 export default function Work() {
   const [active, setActive] = useState<string>("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Underline the nav link of the section currently on screen.
   useEffect(() => {
@@ -98,35 +98,55 @@ export default function Work() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 border-b-2 border-beige backdrop-blur-sm bg-navy/70">
-        <div className="w-full px-4 md:px-8 h-16 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-3">
+        <div className="w-full px-4 md:px-8 h-16 flex items-center justify-between gap-2">
           <a
             href="/"
             aria-label="Khadija Shiraz, back to portfolio"
-            className="w-10 h-10 rounded-full bg-beige text-navy flex items-center justify-center font-serif font-bold text-lg"
+            className="w-10 h-10 rounded-full bg-beige text-navy flex items-center justify-center font-serif font-bold text-lg shrink-0"
           >
             KS
           </a>
-          <nav className="flex items-center sm:justify-end sm:mr-6 gap-3 sm:gap-8 py-4 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase text-beige">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <nav className="hidden md:flex items-center gap-8 mr-3 text-[13px] font-mono tracking-[0.1em] uppercase text-beige">
+              {NAV.map(([label, id]) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={active === id ? "true" : undefined}
+                  className={`underline-offset-[10px] decoration-2 transition-all ${
+                    active === id ? "underline" : "hover:underline decoration-beige/50"
+                  }`}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <a
+              href="/"
+              className="shrink-0 text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase rounded-full bg-beige text-navy px-3 py-1.5 transition-all duration-300 hover:bg-white hover:-translate-y-0.5"
+            >
+              ← Portfolio
+            </a>
+            <button
+              type="button"
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-beige/40 text-beige"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+        {menuOpen && (
+          <nav className="md:hidden border-t border-beige/20 bg-navy/95 px-4 py-3 flex flex-col font-mono text-sm tracking-[0.1em] uppercase text-beige">
             {NAV.map(([label, id]) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                aria-current={active === id ? "true" : undefined}
-                className={`underline-offset-[10px] decoration-2 transition-all ${
-                  active === id ? "underline" : "hover:underline decoration-beige/50"
-                }`}
-              >
+              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)} className="py-3">
                 {label}
               </a>
             ))}
           </nav>
-          <a
-            href="/"
-            className="shrink-0 text-[10px] sm:text-[13px] font-mono tracking-[0.1em] uppercase rounded-full bg-beige text-navy px-3 py-1.5 transition-all duration-300 hover:bg-white hover:-translate-y-0.5"
-          >
-            ← Portfolio
-          </a>
-        </div>
+        )}
       </header>
 
       <main>
@@ -134,7 +154,7 @@ export default function Work() {
           <h1 className="display text-beige leading-[0.82] tracking-[-0.02em] text-center whitespace-nowrap" style={{ fontSize: "var(--hero-size)" }}>
             WEBSITES
           </h1>
-          <p className="mt-8 md:mt-10 max-w-2xl mx-auto text-center text-lg leading-relaxed text-beige/75">
+          <p className="mt-8 md:mt-10 max-w-2xl mx-auto text-center text-[13.5px] min-[380px]:text-[15px] sm:text-lg leading-relaxed text-beige/75">
             <span className="block">I build clean, fast websites for small businesses.</span>
             <span className="block">Browse the samples below, then let's build yours.</span>
           </p>
@@ -172,24 +192,6 @@ export default function Work() {
                 <Card key={item.id} item={item} />
               ))}
           </div>
-        </section>
-
-        <section id="client" className="scroll-mt-24 py-16 md:py-20">
-          <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-10">Client work</h2>
-          {work.some((w) => w.type === "Client") ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-              {work
-                .filter((w) => w.type === "Client")
-                .map((item) => (
-                  <Card key={item.id} item={item} />
-                ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-beige/30 px-8 py-14 text-center text-beige/70">
-              <p className="font-serif text-2xl text-beige">Your project could be first.</p>
-              <p className="mt-2 text-sm">Client websites will appear here as they launch.</p>
-            </div>
-          )}
         </section>
 
         <section id="contact" className="scroll-mt-24 py-16 md:py-20 pb-24">
