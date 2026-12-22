@@ -52,6 +52,19 @@ export const work: WorkItem[] = [
     image: "/work/avera.webp",
     theme: { bg: "#F5F0E8", line: "#DDE5D8", text: "#26302B", soft: "#5E6B62", tag: "#E3EADF", accent: "#4F6B5A", accentText: "#FCFBF7" },
   },
+  {
+    id: "twindragons",
+    name: "Twin Dragons",
+    type: "Sample",
+    category: "Car & bike detailing · Dubai",
+    description:
+      "Car & bike detailing website",
+    tech: ["HTML", "CSS", "JavaScript"],
+    live: "https://twin-dragons-detailing.vercel.app",
+    github: "https://github.com/codegrey4/twin-dragons-detailing",
+    image: "/work/twindragons.webp",
+    theme: { bg: "#F5F0E8", line: "#E4D9CC", text: "#16171A", soft: "#5F5F66", tag: "#EBDDD3", accent: "#E3202B", accentText: "#FFFFFF" },
+  },
 ];
 
 // WhatsApp contact for the "Get in touch" button. Number: country code + number, digits only (no + or spaces).
