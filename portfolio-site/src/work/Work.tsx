@@ -25,8 +25,8 @@ function Card({ item }: { item: WorkItem }) {
       </div>
 
       <div className="flex flex-col flex-1 p-4 sm:p-5">
-        <h2 className="font-serif font-semibold text-xl sm:text-2xl" style={{ color: t.text }}>{item.name}</h2>
-        <p className="mt-1.5 text-sm leading-relaxed" style={{ color: t.soft }}>{item.description}</p>
+        <h2 className="sr-only">{item.name}</h2>
+        <p className="text-[15px] leading-relaxed" style={{ color: t.soft }}>{item.description}</p>
 
         <ul className="mt-3 mb-4 flex flex-wrap gap-2">
           {item.tech.map((tech) => (
