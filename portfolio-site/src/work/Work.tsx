@@ -150,7 +150,7 @@ export default function Work() {
       </header>
 
       <main>
-        <section className="px-3 md:px-6 min-h-[calc(100svh-4rem)] flex flex-col justify-center pb-10 md:pb-16">
+        <section className="px-3 md:px-6 pt-20 pb-14 md:pt-28 md:pb-20">
           <h1 className="display text-beige leading-[0.82] tracking-[-0.02em] text-center whitespace-nowrap" style={{ fontSize: "var(--hero-size)" }}>
             WEBSITES
           </h1>
