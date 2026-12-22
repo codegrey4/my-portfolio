@@ -9,12 +9,12 @@ function Card({ item }: { item: WorkItem }) {
       className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_26px_50px_-22px_rgba(0,0,0,0.7)]"
       style={{ background: t.bg, border: `1px solid ${t.line}` }}
     >
-      <div className="aspect-[5/2] sm:aspect-[3/1] overflow-hidden" style={{ background: t.tag, borderBottom: `1px solid ${t.line}` }}>
+      <div className="aspect-[3/1] overflow-hidden" style={{ background: t.tag, borderBottom: `1px solid ${t.line}` }}>
         {item.image ? (
           <img
             src={item.image}
             alt={`${item.name} website screenshot`}
-            className="w-full h-full object-cover object-[50%_22%]"
+            className="w-full h-full object-cover object-center"
             loading="lazy"
           />
         ) : (
