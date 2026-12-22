@@ -150,30 +150,70 @@ export default function Work() {
       </header>
 
       <main>
-        <section className="px-3 md:px-6 min-h-[calc(100svh-4rem)] flex flex-col justify-center pb-10 md:pb-16">
-          <h1 className="display text-beige leading-[0.82] tracking-[-0.02em] text-center whitespace-nowrap" style={{ fontSize: "var(--hero-size)" }}>
-            WEBSITES
-          </h1>
-          <p className="mt-8 md:mt-10 max-w-2xl mx-auto text-center text-[13.5px] min-[380px]:text-[15px] sm:text-lg leading-relaxed text-beige/75">
-            <span className="block">I build clean, fast websites for small businesses.</span>
-            <span className="block">Browse the samples below, then let's build yours.</span>
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#sample"
-              className="inline-flex items-center gap-1.5 rounded-full bg-beige text-navy px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-white hover:scale-105"
-            >
-              See samples <ArrowDown className="w-4 h-4" />
-            </a>
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-beige/50 text-beige px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-beige/10 hover:border-beige hover:scale-105"
-            >
-              WhatsApp me <ArrowUpRight className="w-4 h-4" />
-            </a>
+        <section className="relative isolate overflow-hidden px-4 md:px-8 min-h-[calc(100svh-4rem)] flex items-center py-12 md:py-16">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_72%_45%,rgba(95,125,185,0.28),transparent_62%)]"
+          />
+          <div className="w-full max-w-[calc(72rem+4rem)] mx-auto grid lg:grid-cols-[1.05fr_1fr] items-center gap-10 lg:gap-6">
+            <div className="text-left">
+              <p className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-5">
+                <span className="h-px w-10 bg-beige/40" /> My work
+              </p>
+              <h1 className="display text-beige leading-[0.9] tracking-[-0.02em] text-[11.5vw] sm:text-[10vw] lg:text-[5.4vw]">
+                WEBSITES
+              </h1>
+              <p className="mt-6 max-w-md text-[15px] sm:text-lg leading-relaxed text-beige/75">
+                I build clean, fast websites for small businesses. Browse the samples below, then let's build yours.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#sample"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-beige text-navy px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-white hover:scale-105"
+                >
+                  See samples <ArrowDown className="w-4 h-4" />
+                </a>
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-beige/50 text-beige px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-beige/10 hover:border-beige hover:scale-105"
+                >
+                  WhatsApp me <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Laptop showing the three sample sites in turn */}
+            <div className="w-full max-w-[34rem] mx-auto lg:max-w-none [perspective:1600px]" aria-hidden="true">
+              <div className="relative lg:[transform:rotateY(-12deg)_rotateX(3deg)]">
+                <div className="rounded-[14px] bg-[#0b0e15] p-[2.2%] border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-black">
+                    {["screen-brewaura", "screen-avera", "screen-twindragons"].map((n, i) => (
+                      <img
+                        key={n}
+                        src={`/work/${n}.webp`}
+                        alt=""
+                        className="screen-fade absolute inset-0 w-full h-full object-cover"
+                        style={{ animationDelay: `${i * 4}s` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="mx-auto -mt-px h-3 w-[112%] -translate-x-[5.4%] rounded-b-[14px] bg-gradient-to-b from-[#2b3144] to-[#10131b] shadow-[0_18px_30px_-12px_rgba(0,0,0,0.7)]">
+                  <div className="mx-auto h-1.5 w-1/5 rounded-b-md bg-[#0b0e15]" />
+                </div>
+              </div>
+            </div>
           </div>
+
+          <a
+            href="#sample"
+            aria-label="Scroll to the samples"
+            className="absolute bottom-6 left-1/2 -translate-x-1/2 grid h-11 w-11 place-items-center rounded-full border border-beige/40 text-beige transition-colors hover:bg-beige/10"
+          >
+            <ArrowDown className="w-4 h-4" />
+          </a>
         </section>
 
         <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8">

@@ -67,3 +67,15 @@
     animation: none;
   }
 }
+
+/* Hero laptop: the three sample sites fade in turn (12s loop). */
+@keyframes screen-fade {
+  0% { opacity: 0; }
+  5%, 30% { opacity: 1; }
+  36%, 100% { opacity: 0; }
+}
+.screen-fade { opacity: 0; animation: screen-fade 12s ease-in-out infinite both; }
+@media (prefers-reduced-motion: reduce) {
+  .screen-fade { animation: none; }
+  .screen-fade:first-child { opacity: 1; }
+}
