@@ -150,30 +150,52 @@ export default function Work() {
       </header>
 
       <main>
-        <section className="px-3 md:px-6 min-h-[calc(100svh-4rem)] flex flex-col justify-center pb-10 md:pb-16">
-          <h1 className="display text-beige leading-[0.82] tracking-[-0.02em] text-center whitespace-nowrap" style={{ fontSize: "var(--hero-size)" }}>
-            WEBSITES
-          </h1>
-          <p className="mt-8 md:mt-10 max-w-2xl mx-auto text-center text-[13.5px] min-[380px]:text-[15px] sm:text-lg leading-relaxed text-beige/75">
-            <span className="block">I build clean, fast websites for small businesses.</span>
-            <span className="block">Browse the samples below, then let's build yours.</span>
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#sample"
-              className="inline-flex items-center gap-1.5 rounded-full bg-beige text-navy px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-white hover:scale-105"
-            >
-              See samples <ArrowDown className="w-4 h-4" />
-            </a>
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-beige/50 text-beige px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-beige/10 hover:border-beige hover:scale-105"
-            >
-              WhatsApp me <ArrowUpRight className="w-4 h-4" />
-            </a>
+        <section className="relative isolate overflow-hidden min-h-[calc(100svh-4rem)] flex items-center">
+          <img
+            src="/work/hero-skyline.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_50%] md:object-center"
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/90 via-navy/55 to-navy/30 md:bg-gradient-to-r md:from-navy/95 md:via-navy/55 md:to-transparent" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-navy to-transparent" />
+
+          <div className="w-full max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 pt-10 pb-28 md:py-24">
+            <p className="font-mono text-xs tracking-[0.25em] uppercase text-beige/80 mb-5">Portfolio</p>
+            <h1 className="font-serif font-normal text-beige leading-[0.95] tracking-[-0.02em] text-[3.6rem] sm:text-7xl lg:text-[6.5rem]">
+              Websites
+            </h1>
+            <p className="mt-6 max-w-md text-[15px] sm:text-lg leading-relaxed text-beige/85">
+              From ideas to impactful websites. Explore my projects below and see what I can build.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#sample"
+                className="inline-flex items-center gap-1.5 rounded-full bg-beige text-navy px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-white hover:scale-105"
+              >
+                See samples <ArrowDown className="w-4 h-4" />
+              </a>
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-beige/50 text-beige px-6 py-3 text-sm font-medium transition-all duration-300 hover:bg-beige/10 hover:border-beige hover:scale-105"
+              >
+                WhatsApp me <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
+
+          <a
+            href="#sample"
+            aria-label="Scroll to the samples"
+            className="absolute bottom-7 left-4 md:left-8 flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase text-beige/80 hover:text-beige transition-colors"
+          >
+            <span className="h-7 w-px bg-beige/50" /> Scroll
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-beige/40">
+              <ArrowDown className="w-4 h-4" />
+            </span>
+          </a>
         </section>
 
         <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8">
