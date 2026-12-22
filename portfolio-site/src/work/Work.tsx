@@ -150,7 +150,13 @@ export default function Work() {
       </header>
 
       <main>
-        <section className="px-3 md:px-6 min-h-[calc(100svh-4rem)] flex flex-col justify-center pb-10 md:pb-16">
+        <section className="relative isolate overflow-hidden px-3 md:px-6 min-h-[calc(100svh-4rem)] flex flex-col justify-center pb-10 md:pb-16">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 grid grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <img key={n} src={`/work/hero-bg-${n}.webp`} alt="" className={`w-full h-full object-cover ${n === 2 ? "brightness-[0.7]" : ""}`} />
+            ))}
+          </div>
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/85 via-navy/80 to-navy" />
           <h1 className="display text-beige leading-[0.82] tracking-[-0.02em] text-center whitespace-nowrap" style={{ fontSize: "var(--hero-size)" }}>
             WEBSITES
           </h1>
