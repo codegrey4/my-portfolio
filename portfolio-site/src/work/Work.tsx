@@ -73,6 +73,7 @@ const NAV = [
 export default function Work() {
   const [active, setActive] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   // Underline the nav link of the section currently on screen.
   useEffect(() => {
@@ -85,6 +86,7 @@ export default function Work() {
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
       setActive(atBottom ? "contact" : current);
+      setScrolled(window.scrollY > 24);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -97,7 +99,13 @@ export default function Work() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-50 border-b-2 border-beige backdrop-blur-sm bg-navy/70">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+          scrolled || menuOpen
+            ? "border-b-2 border-beige backdrop-blur-sm bg-navy/70"
+            : "border-b border-beige/15 bg-transparent"
+        }`}
+      >
         <div className="w-full px-4 md:px-8 h-16 flex items-center justify-between gap-2">
           <a
             href="/"
@@ -150,13 +158,14 @@ export default function Work() {
       </header>
 
       <main>
-        <section className="relative isolate overflow-hidden min-h-[calc(100svh-4rem)] flex items-center">
+        <section className="relative isolate overflow-hidden min-h-svh flex items-center pt-16">
           <img
             src="/work/hero-skyline.webp"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_50%] md:object-center"
           />
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 -z-10 bg-gradient-to-b from-navy/80 to-transparent" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/90 via-navy/55 to-navy/30 md:bg-gradient-to-r md:from-navy/95 md:via-navy/45 md:to-transparent" />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-navy to-transparent" />
 
