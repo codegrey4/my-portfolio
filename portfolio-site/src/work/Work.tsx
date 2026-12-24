@@ -6,7 +6,7 @@ function Card({ item }: { item: WorkItem }) {
   const t = item.theme;
   return (
     <article
-      className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_26px_50px_-22px_rgba(0,0,0,0.7)]"
+      className="group flex flex-col rounded-2xl overflow-hidden backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_26px_50px_-22px_rgba(0,0,0,0.7)]"
       style={{ background: t.bg, border: `1px solid ${t.line}` }}
     >
       <div className="aspect-[3/1] overflow-hidden" style={{ background: t.tag, borderBottom: `1px solid ${t.line}` }}>
