@@ -380,8 +380,7 @@ export default function Home() {
               <div aria-hidden="true" className="hidden lg:block h-full w-px bg-white/10" />
 
               <div>
-                <h3 className="text-2xl font-semibold">Hi, I'm Khadija 👋</h3>
-                <p className="mt-3 text-muted-foreground leading-relaxed">
+                <p className="text-muted-foreground leading-relaxed">
                   Still leveling up as a dev: building things, picking up new languages, and having a ton
                   of fun turning random ideas into working projects. I also build websites for small
                   businesses, clean, fast, and actually made to bring in customers.
