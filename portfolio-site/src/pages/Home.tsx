@@ -25,8 +25,6 @@ import javascriptLogo from "../assets/logos/javascript.svg";
 import { projects, type Project } from "../data/projects";
 
 // ── Editable content ──────────────────────────────────────────────
-/** File name shown on the hero code card. */
-const INTRO_FILENAME = "about_me.py";
 const TYPING_SPEED = "48 WPM";
 
 const navItems = [
@@ -72,6 +70,7 @@ const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
 export default function Home() {
   const [activeSection, setActiveSection] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -82,6 +81,7 @@ export default function Home() {
       // At the very bottom, highlight the last section (Contact) even if it is too short to reach the top.
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = "contact";
       setActiveSection(current);
+      setScrolled(window.scrollY > 24);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -101,7 +101,13 @@ export default function Home() {
       <div className="fixed inset-0 pointer-events-none z-[-2] bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
 
       {/* ── STICKY NAV ── */}
-      <header className="fixed top-0 w-full z-50 border-b-2 border-primary bg-background/70 backdrop-blur-md">
+      <header
+        className={`fixed top-0 w-full z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+          scrolled || menuOpen
+            ? "border-b-2 border-primary bg-background/70 backdrop-blur-md"
+            : "border-b border-white/10 bg-transparent"
+        }`}
+      >
         <nav className="w-full px-4 md:px-8 h-16 flex items-center justify-between gap-2">
           <a
             href="#home"
@@ -165,24 +171,37 @@ export default function Home() {
       </header>
 
       <main className="w-full px-4 md:px-8 pt-16">
-        {/* ── HERO ── */}
+        {/* ── HERO: full-bleed workspace photo, text on the left, "latest build" card layered on the right ── */}
         <section
           id="home"
-          className="min-h-[84vh] flex flex-col justify-center relative overflow-hidden pt-10 pb-16 lg:py-0"
+          className="relative isolate -mx-4 md:-mx-8 -mt-16 overflow-hidden min-h-[100svh] flex flex-col bg-[#131a33]"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center w-full max-w-7xl">
-            {/* Left — name + tagline */}
+          <img
+            src="/hero-workspace.webp"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="absolute inset-x-0 top-0 -z-20 w-full h-[62svh] lg:h-full object-cover object-[68%_center] lg:object-[center_center]"
+          />
+          {/* readability + mood: ink-indigo wash on the left, fade into the page at the bottom */}
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(19,26,51,0.55)_0%,rgba(19,26,51,0)_22%,rgba(19,26,51,0.2)_45%,#131a33_66%)] lg:bg-[linear-gradient(to_right,rgba(19,26,51,0.92)_0%,rgba(19,26,51,0.7)_28%,rgba(19,26,51,0.12)_52%,rgba(19,26,51,0)_68%)]"></div>
+          <div className="absolute inset-x-0 bottom-0 h-40 -z-10 bg-gradient-to-t from-background to-transparent"></div>
+
+          <div className="relative flex-1 flex items-center w-full px-4 md:px-8 pt-[42svh] pb-6 lg:pt-24 lg:pb-28">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
+              className="w-full lg:max-w-[46rem]"
             >
-              <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-mono rounded border border-primary/20">
+              <div className="flex flex-wrap items-center gap-3 mb-5 font-mono text-xs tracking-wide">
+                <span className="flex items-center gap-2 text-[#e8a06a]">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                   STATUS: ONLINE
                 </span>
-                <span className="text-muted-foreground font-mono text-xs flex items-center gap-1">
-                  <span className="text-primary">📍</span> UAE
+                <span className="text-white/25">|</span>
+                <span className="text-[#cfd6ee] flex items-center gap-1.5">
+                  <span aria-hidden="true">📍</span> UAE
                 </span>
               </div>
 
@@ -192,29 +211,29 @@ export default function Home() {
               >
                 <span
                   className="block text-[clamp(2.8rem,14vw,5.5rem)] lg:text-[clamp(3rem,6.2vw,6rem)]"
-                  style={{ color: "#eef2f6", letterSpacing: "-0.02em" }}
+                  style={{ color: "#f4efe6", letterSpacing: "-0.02em" }}
                 >
                   KHADIJA
                 </span>
                 <span
                   className="block text-[clamp(2.8rem,14vw,5.5rem)] lg:text-[clamp(3rem,6.2vw,6rem)]"
-                  style={{ color: "transparent", WebkitTextStroke: "2px #8fb0cf", letterSpacing: "-0.02em" }}
+                  style={{ color: "transparent", WebkitTextStroke: "2px #e8a06a", letterSpacing: "-0.02em" }}
                 >
                   SHIRAZ
                 </span>
               </h1>
 
-              <div className="font-mono text-base md:text-xl text-muted-foreground mb-8 flex items-center gap-2">
-                <Terminal className="w-5 h-5 text-primary shrink-0" />
+              <div className="font-mono text-base md:text-xl text-[#cfd6ee] mb-5 flex items-center gap-2">
+                <Terminal className="w-5 h-5 text-[#e8a06a] shrink-0" />
                 <span>Software Developer</span>
-                <span className="inline-block w-3 h-6 bg-primary animate-pulse ml-1"></span>
+                <span className="inline-block w-3 h-6 bg-[#e8a06a] animate-pulse ml-1"></span>
               </div>
 
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="text-base text-muted-foreground max-w-lg"
+                className="text-base text-[#b9c0dc] max-w-lg"
               >
                 Building worlds through code. Operating at the intersection of logical precision
                 and creative ambition. Ready to compile the future.
@@ -223,83 +242,63 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55, duration: 0.8 }}
-                className="mt-7"
+                className="mt-7 flex flex-wrap items-center gap-3"
               >
                 <a
                   href="/work/"
-                  className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-3 font-mono text-sm font-bold transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-12px_rgba(100,149,237,0.6)]"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#D8D2C7] text-[#131a33] px-7 py-3 font-mono text-sm font-bold transition-all duration-300 hover:-translate-y-1 hover:bg-[#ece6da] hover:shadow-[0_14px_30px_-12px_rgba(232,160,106,0.55)]"
                 >
                   Get a website
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
+                <a
+                  href="#about"
+                  onClick={(e) => scrollTo(e, "#about")}
+                  className="inline-flex items-center rounded-full border border-white/30 text-[#f4efe6] px-7 py-3 font-mono text-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e8a06a] hover:text-[#e8a06a]"
+                >
+                  About me
+                </a>
               </motion.div>
             </motion.div>
-
-            {/* Right — terminal card (now also shown on phones, below the name) */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
-              className="flex flex-col gap-4 items-stretch sm:items-start lg:items-end"
-            >
-              <div className="w-full sm:max-w-sm rounded-xl border border-border bg-card/80 backdrop-blur overflow-hidden shadow-[0_0_40px_rgba(100,149,237,0.08)]">
-                <div className="flex items-center gap-2 px-4 py-3 bg-background/60 border-b border-border">
-                  <span className="w-3 h-3 rounded-full bg-red-500/70"></span>
-                  <span className="w-3 h-3 rounded-full bg-yellow-500/70"></span>
-                  <span className="w-3 h-3 rounded-full bg-green-500/70"></span>
-                  <span className="font-mono text-xs text-muted-foreground ml-2">{INTRO_FILENAME}</span>
-                </div>
-                <div className="p-5 font-mono text-[13px] sm:text-sm leading-7">
-                  <div>
-                    <span className="text-blue-400">class</span>{" "}
-                    <span className="text-green-400">Profile</span>
-                    <span className="text-muted-foreground">:</span>
-                  </div>
-                  <div className="ml-4">
-                    <span className="text-blue-400">def</span>{" "}
-                    <span className="text-yellow-300">__init__</span>
-                    <span className="text-muted-foreground">(self):</span>
-                  </div>
-                  <CodeLine name="age" value={<span className="text-green-300">18</span>} />
-                  <CodeLine name="role" value={<Str>"Dev + Athlete"</Str>} />
-                  <CodeLine
-                    name="langs"
-                    value={
-                      <>
-                        <span className="text-muted-foreground">[</span>
-                        <Str>"Python"</Str>
-                        <span className="text-muted-foreground">, </span>
-                        <Str>"SQL"</Str>
-                        <span className="text-muted-foreground">]</span>
-                      </>
-                    }
-                  />
-                  <CodeLine name="goal" value={<Str>"Software Dev"</Str>} />
-                  <div className="mt-2 flex items-center gap-1">
-                    <span className="text-primary">{">"}</span>
-                    <span className="text-muted-foreground">_</span>
-                    <span className="inline-block w-2 h-4 bg-primary animate-pulse"></span>
-                  </div>
-                </div>
-              </div>
-
-              <a
-                href="/work/"
-                className="group block w-full sm:max-w-sm rounded-xl overflow-hidden border border-border relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
-              >
-                <img
-                  src="/work/brewaura.webp"
-                  alt="Brew Aura, a sample café website"
-                  className="w-full h-36 object-cover opacity-70 transition-all duration-500 group-hover:opacity-90 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-xs text-foreground [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
-                  <span>// Need a website? See what I build →</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-              </a>
-            </motion.div>
           </div>
+
+          {/* Websites showcase, layered over the workspace photo on desktop, stacked under the text on phones */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.5, ease: "easeOut" }}
+            className="relative z-10 px-4 md:px-8 pb-16 lg:p-0 lg:absolute lg:bottom-28 lg:right-8 lg:w-[22rem]"
+          >
+            <a
+              href="/work/"
+              className="group block w-full sm:max-w-sm lg:max-w-none rounded-2xl overflow-hidden border border-white/15 bg-[#131a33]/60 backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-[#e8a06a]/60"
+            >
+              <img
+                src="/work/brewaura.webp"
+                alt="Brew Aura, a sample café website"
+                className="w-full h-36 object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#131a33] via-transparent to-transparent"></div>
+              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-xs text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
+                <span>// Need a website? See what I build →</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+            </a>
+          </motion.div>
+
+          {/* Scroll cue */}
+          <a
+            href="#about"
+            onClick={(e) => scrollTo(e, "#about")}
+            aria-label="Scroll to About"
+            className="hidden lg:flex absolute bottom-7 left-1/2 -translate-x-1/2 items-center gap-4 group"
+          >
+            <span className="w-24 h-px bg-white/20"></span>
+            <span className="w-9 h-12 rounded-full border border-[#e8a06a]/70 flex items-start justify-center pt-2.5">
+              <span className="w-1 h-2 rounded-full bg-[#e8a06a] animate-bounce"></span>
+            </span>
+            <span className="w-24 h-px bg-white/20"></span>
+          </a>
         </section>
 
 
