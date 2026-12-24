@@ -14,7 +14,6 @@ import {
   ExternalLink,
   Play,
   ArrowUpRight,
-  ArrowDown,
   Menu,
   X,
 } from "lucide-react";
@@ -44,6 +43,9 @@ const SPORTS_IMAGES = [
   "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
 ];
 
+
+const ABOUT_IMG =
+  "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80";
 
 type Logo = { src: string; alt: string };
 
@@ -301,122 +303,71 @@ export default function Home() {
         </section>
 
 
-        {/* ── ABOUT: full-bleed photo with the profile dashboard overlapping it ── */}
-        <section id="about" className="relative -mx-4 md:-mx-8 scroll-mt-16">
-          <div className="relative isolate overflow-hidden min-h-[88svh] md:min-h-[78vh] flex items-start md:items-center">
-            <img
-              src="/about-scene.webp"
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_50%] md:object-center"
-            />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-background/95 via-background/60 to-background/20 md:bg-gradient-to-r md:from-background md:via-background/55 md:to-background/10" />
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-background to-transparent" />
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-background to-transparent" />
-
+        {/* ── ABOUT ── */}
+        <section id="about" className="py-16 md:py-20 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7 }}
-              className="relative w-full max-w-6xl mx-auto px-4 md:px-8 pt-24 pb-44 md:pt-20 md:pb-52"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6 }}
             >
-              <p className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-muted-foreground mb-5">
-                Get to know me <span className="h-px w-14 bg-muted-foreground/40" />
-              </p>
-              <h2
-                className="leading-[0.95] mb-6 text-[3.4rem] sm:text-7xl md:text-[5.5rem]"
-                style={{ fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" }}
-              >
-                About{" "}
-                <span className="text-transparent" style={{ WebkitTextStroke: "2px hsl(210 35% 62%)" }}>
-                  Me
-                </span>
+              <h2 className="text-3xl font-bold mb-6 font-mono border-l-4 border-primary pl-4">
+                {"<About_Me />"}
               </h2>
-              <p className="max-w-md text-base sm:text-lg text-foreground/80 leading-relaxed">
-                I'm an IT student with a relentless drive for technology and competition. Whether
-                I'm debugging logic, designing interactive experiences, or running plays on the
-                basketball court, I play to win.
+              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                I'm an IT student with a relentless drive for technology and
+                competition. Whether I'm debugging logic, designing interactive experiences, or
+                running plays on the basketball court, I play to win.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#projects"
-                  onClick={(e) => scrollTo(e, "#projects")}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#eef2f6] text-[#121316] px-6 py-3 text-sm font-medium transition-transform hover:scale-105"
-                >
-                  Explore my work <ArrowDown className="w-4 h-4" />
-                </a>
-                <a
-                  href="#contact"
-                  onClick={(e) => scrollTo(e, "#contact")}
-                  className="inline-flex items-center gap-2 rounded-full border border-foreground/40 text-foreground px-6 py-3 text-sm font-medium transition-colors hover:bg-foreground/10"
-                >
-                  Contact me <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-            </motion.div>
-          </div>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Still leveling up as a dev: building things, picking up new languages, and having a
+                ton of fun turning random ideas into working projects. I also build websites for
+                small businesses, clean, fast, and actually made to bring in customers.
+              </p>
 
-          {/* Profile dashboard, pulled up over the photo */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7 }}
-            className="relative z-10 -mt-32 md:-mt-40 px-4 md:px-8"
-          >
-            <div className="max-w-6xl mx-auto rounded-[28px] bg-[#16181B]/80 backdrop-blur-xl ring-1 ring-white/[0.08] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] p-6 md:p-8 grid gap-8 lg:grid-cols-[auto_1px_1.2fr_1.1fr] lg:items-center">
-              <div className="flex lg:flex-col items-center gap-5 lg:gap-4 lg:px-6 text-center">
-                <div className="grid h-24 w-24 shrink-0 place-items-center rounded-full ring-2 ring-primary/70 shadow-[0_0_40px_-6px_hsl(210_35%_55%/0.6)] bg-background font-serif font-bold text-3xl">
-                  KS
-                </div>
-                <div className="text-left lg:text-center">
-                  <p className="font-semibold tracking-wide uppercase text-sm">Khadija Shiraz</p>
-                  <p className="text-sm text-muted-foreground mt-1">Software Developer</p>
-                  <span className="mt-3 hidden lg:block mx-auto h-0.5 w-10 bg-primary/70" />
-                </div>
-              </div>
-
-              <div aria-hidden="true" className="hidden lg:block h-full w-px bg-white/10" />
-
-              <div>
-                <p className="text-muted-foreground leading-relaxed">
-                  Still leveling up as a dev: building things, picking up new languages, and having a ton
-                  of fun turning random ideas into working projects. I also build websites for small
-                  businesses, clean, fast, and actually made to bring in customers.
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {["Web Development", "Python", "SQL"].map((t) => (
-                    <span key={t} className="rounded-full bg-white/[0.06] px-3.5 py-1.5 text-xs text-foreground/80">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-4 mt-8">
                 {[
-                  { label: "Typing speed", value: TYPING_SPEED, icon: <Activity /> },
+                  { label: "Typing Speed", value: TYPING_SPEED, icon: <Activity /> },
                   { label: "Accuracy", value: "97%", icon: <Target /> },
-                  { label: "Current level", value: "Lvl 18", icon: <Zap /> },
+                  { label: "Current Level", value: "Lvl 18", icon: <Zap /> },
                   { label: "Class", value: "Dev/Athlete", icon: <Crosshair /> },
                 ].map((stat, i) => (
                   <motion.div
                     key={stat.label}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.15 + i * 0.08, duration: 0.5 }}
-                    className="rounded-2xl bg-white/[0.04] p-4 transition-colors duration-300 hover:bg-white/[0.07]"
+                    transition={{ delay: i * 0.1, duration: 0.5 }}
+                    className="bg-card border border-border p-5 rounded-lg hover:border-primary/50 hover:-translate-y-2 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)] transition-[translate,box-shadow,border-color] duration-300 group relative overflow-hidden"
                   >
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <div className="text-primary mb-3 w-5 h-5">{stat.icon}</div>
-                    <div className="text-xl font-bold font-mono text-foreground">{stat.value}</div>
-                    <div className="mt-1 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">{stat.label}</div>
+                    <div className="text-xl sm:text-2xl font-bold font-mono text-foreground mb-1">{stat.value}</div>
+                    <div className="text-xs font-mono text-muted-foreground uppercase">{stat.label}</div>
                   </motion.div>
                 ))}
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="relative"
+            >
+              <div className="relative rounded-xl overflow-hidden border border-border aspect-[4/3]">
+                <img src={ABOUT_IMG} alt="Coding workspace" className="w-full h-full object-cover opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
+                <div className="absolute bottom-4 left-4 font-mono text-xs text-primary bg-background/70 px-3 py-1 rounded border border-primary/20">
+                  // current_status: building
+                </div>
+              </div>
+              <div className="absolute -top-3 -right-3 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+              <div className="absolute -bottom-3 -left-3 w-16 h-16 bg-primary/5 rounded-full blur-xl"></div>
+            </motion.div>
+          </div>
         </section>
 
         {/* ── SKILLS ── */}
