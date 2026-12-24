@@ -158,7 +158,7 @@ export default function Work() {
       </header>
 
       <main>
-        <section className="relative isolate overflow-hidden min-h-svh flex items-center pt-16">
+        <section className="relative isolate overflow-hidden min-h-svh md:min-h-[max(100svh,66.67vw)] flex items-center pt-16">
           <img
             src="/work/hero-skyline.webp"
             alt=""
@@ -166,8 +166,8 @@ export default function Work() {
             className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_50%] md:object-center"
           />
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 -z-10 bg-gradient-to-b from-navy/80 to-transparent" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/90 via-navy/55 to-navy/30 md:bg-gradient-to-r md:from-navy/95 md:via-navy/45 md:to-transparent" />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-navy to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/90 via-navy/55 to-navy/30 md:bg-gradient-to-r md:from-navy/95 md:via-navy/35 md:to-transparent" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[14%] bg-gradient-to-t from-navy to-transparent" />
 
           <div className="w-full max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 pt-10 pb-28 md:py-24">
             <p className="font-mono text-xs tracking-[0.25em] uppercase text-[#e8a06a] mb-5">Portfolio</p>
