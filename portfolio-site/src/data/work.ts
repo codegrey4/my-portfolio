@@ -32,7 +32,7 @@ export const work: WorkItem[] = [
     type: "Sample",
     category: "Café · Dubai",
     description:
-      "Café website",
+      "Café",
     tech: ["HTML", "CSS", "JavaScript"],
     live: "https://brewaura-cafe.vercel.app",
     github: "https://github.com/codegrey4/brew-aura",
@@ -45,7 +45,7 @@ export const work: WorkItem[] = [
     type: "Sample",
     category: "Salon · Dubai",
     description:
-      "Ladies' salon website",
+      "Ladies' salon",
     tech: ["HTML", "CSS", "JavaScript"],
     live: "https://avera-ladies-salon.vercel.app",
     github: "https://github.com/codegrey4/avera-salon",
@@ -58,7 +58,7 @@ export const work: WorkItem[] = [
     type: "Sample",
     category: "Car & bike detailing · Dubai",
     description:
-      "Car & bike detailing website",
+      "Car & bike detailing",
     tech: ["HTML", "CSS", "JavaScript"],
     live: "https://twin-dragons-detailing.vercel.app",
     github: "https://github.com/codegrey4/twin-dragons-detailing",
