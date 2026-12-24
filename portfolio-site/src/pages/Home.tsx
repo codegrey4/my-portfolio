@@ -195,7 +195,7 @@ export default function Home() {
               className="w-full lg:max-w-[46rem]"
             >
               <div className="flex flex-wrap items-center gap-3 mb-5 font-mono text-xs tracking-wide">
-                <span className="flex items-center gap-2 text-[#e8a06a]">
+                <span className="flex items-center gap-2 text-[#A9B1D1]">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                   STATUS: ONLINE
                 </span>
@@ -217,16 +217,16 @@ export default function Home() {
                 </span>
                 <span
                   className="block text-[clamp(2.8rem,14vw,5.5rem)] lg:text-[clamp(3rem,6.2vw,6rem)]"
-                  style={{ color: "transparent", WebkitTextStroke: "2px #e8a06a", letterSpacing: "-0.02em" }}
+                  style={{ color: "transparent", WebkitTextStroke: "2.5px #B7C1EC", letterSpacing: "-0.02em" }}
                 >
                   SHIRAZ
                 </span>
               </h1>
 
               <div className="font-mono text-base md:text-xl text-[#cfd6ee] mb-5 flex items-center gap-2">
-                <Terminal className="w-5 h-5 text-[#e8a06a] shrink-0" />
+                <Terminal className="w-5 h-5 text-[#A9B1D1] shrink-0" />
                 <span>Software Developer</span>
-                <span className="inline-block w-3 h-6 bg-[#e8a06a] animate-pulse ml-1"></span>
+                <span className="inline-block w-3 h-6 bg-[#A9B1D1] animate-pulse ml-1"></span>
               </div>
 
               <motion.p
@@ -246,7 +246,7 @@ export default function Home() {
               >
                 <a
                   href="/work/"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#D8D2C7] text-[#131a33] px-7 py-3 font-mono text-sm font-bold transition-all duration-300 hover:-translate-y-1 hover:bg-[#ece6da] hover:shadow-[0_14px_30px_-12px_rgba(232,160,106,0.55)]"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#D8D2C7] text-[#131a33] px-7 py-3 font-mono text-sm font-bold transition-all duration-300 hover:-translate-y-1 hover:bg-[#ece6da] hover:shadow-[0_14px_30px_-12px_rgba(169,177,209,0.55)]"
                 >
                   Get a website
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -254,7 +254,7 @@ export default function Home() {
                 <a
                   href="#about"
                   onClick={(e) => scrollTo(e, "#about")}
-                  className="inline-flex items-center rounded-full border border-white/30 text-[#f4efe6] px-7 py-3 font-mono text-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e8a06a] hover:text-[#e8a06a]"
+                  className="inline-flex items-center rounded-full border border-white/30 text-[#f4efe6] px-7 py-3 font-mono text-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#A9B1D1] hover:text-[#A9B1D1]"
                 >
                   About me
                 </a>
@@ -271,7 +271,7 @@ export default function Home() {
           >
             <a
               href="/work/"
-              className="group block w-full sm:max-w-sm lg:max-w-none rounded-2xl overflow-hidden border border-white/15 bg-[#131a33]/60 backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-[#e8a06a]/60"
+              className="group block w-full sm:max-w-sm lg:max-w-none rounded-2xl overflow-hidden border border-white/15 bg-[#131a33]/60 backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-[#A9B1D1]/60"
             >
               <img
                 src="/work/brewaura.webp"
@@ -294,8 +294,8 @@ export default function Home() {
             className="hidden lg:flex absolute bottom-7 left-1/2 -translate-x-1/2 items-center gap-4 group"
           >
             <span className="w-24 h-px bg-white/20"></span>
-            <span className="w-9 h-12 rounded-full border border-[#e8a06a]/70 flex items-start justify-center pt-2.5">
-              <span className="w-1 h-2 rounded-full bg-[#e8a06a] animate-bounce"></span>
+            <span className="w-9 h-12 rounded-full border border-[#A9B1D1]/70 flex items-start justify-center pt-2.5">
+              <span className="w-1 h-2 rounded-full bg-[#A9B1D1] animate-bounce"></span>
             </span>
             <span className="w-24 h-px bg-white/20"></span>
           </a>
