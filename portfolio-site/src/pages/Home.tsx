@@ -82,7 +82,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground overflow-x-hidden font-sans selection:bg-primary/30 selection:text-primary">
+    <div className="min-h-screen w-full bg-background text-foreground overflow-x-hidden font-sans selection:bg-[#2A3460]/70 selection:text-[#f4efe6]">
       {/* Background effects */}
       <div
         className="fixed inset-0 pointer-events-none z-[-1] opacity-[0.04]"
@@ -91,13 +91,13 @@ export default function Home() {
             'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")',
         }}
       ></div>
-      <div className="fixed inset-0 pointer-events-none z-[-2] bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
+      <div className="fixed inset-0 pointer-events-none z-[-2] bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#1B2347]/70 via-background to-background"></div>
 
       {/* ── STICKY NAV ── */}
       <header
         className={`fixed top-0 w-full z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
           scrolled || menuOpen
-            ? "border-b-2 border-primary bg-background/70 backdrop-blur-md"
+            ? "border-b-2 border-[#2D365F] bg-background/70 backdrop-blur-md"
             : "border-b border-white/10 bg-transparent"
         }`}
       >
@@ -106,7 +106,7 @@ export default function Home() {
             href="#home"
             onClick={(e) => { setMenuOpen(false); scrollTo(e, "#home"); }}
             aria-label="KS, back to top"
-            className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-serif font-bold text-lg shrink-0 hover:opacity-90 transition-opacity"
+            className="w-10 h-10 rounded-full bg-[#2A3460] border border-[#B7C1EC]/40 text-[#f4efe6] flex items-center justify-center font-serif font-bold text-lg shrink-0 hover:opacity-90 transition-opacity"
           >
             KS
           </a>
@@ -120,7 +120,7 @@ export default function Home() {
                   onClick={(e) => scrollTo(e, item.href)}
                   className={`whitespace-nowrap text-[13px] font-mono uppercase tracking-[0.1em] px-2.5 py-1.5 rounded transition-colors duration-200 ${
                     activeSection === item.href.slice(1)
-                      ? "text-white bg-primary/20 border-b-2 border-[#B7C1EC]"
+                      ? "text-white bg-[#2A3460]/60 border-b-2 border-[#B7C1EC]"
                       : scrolled
                         ? "text-white/80 hover:text-white"
                         : "text-white hover:text-[#B7C1EC] [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]"
@@ -132,7 +132,7 @@ export default function Home() {
             </div>
             <a
               href="/work/"
-              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono font-medium uppercase tracking-[0.05em] sm:tracking-[0.1em] px-3 py-1.5 rounded-full bg-[#1b2a4a] border border-[#3d5a94] transition-colors duration-200 text-white hover:bg-[#24386a] hover:text-white"
+              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono font-medium uppercase tracking-[0.05em] sm:tracking-[0.1em] px-3 py-1.5 rounded-full bg-[#1B2347] border border-[#3A4577] transition-colors duration-200 text-white hover:bg-[#2A3460] hover:text-white"
             >
               Websites ↗
             </a>
@@ -155,7 +155,7 @@ export default function Home() {
                 href={item.href}
                 onClick={(e) => { setMenuOpen(false); scrollTo(e, item.href); }}
                 className={`font-mono text-sm uppercase tracking-[0.1em] py-3 ${
-                  activeSection === item.href.slice(1) ? "text-primary" : "text-muted-foreground"
+                  activeSection === item.href.slice(1) ? "text-[#B7C1EC]" : "text-muted-foreground"
                 }`}
               >
                 {item.name}
@@ -427,7 +427,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="group relative rounded-xl overflow-hidden border border-border hover:border-primary/40 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
+                className="group relative rounded-xl overflow-hidden border border-border hover:border-[#B7C1EC]/40 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
               >
                 <div className="relative h-44 overflow-hidden">
                   <img
@@ -439,7 +439,7 @@ export default function Home() {
                 </div>
                 <div className="p-6 bg-card">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-[#2A3460]/50 text-[#B7C1EC] rounded-lg flex items-center justify-center">
                       {item.icon}
                     </div>
                     <h3 className="text-xl font-bold">{item.title}</h3>
@@ -459,9 +459,9 @@ export default function Home() {
             viewport={{ once: true }}
             className="max-w-3xl mx-auto text-center"
           >
-            <div className="group relative overflow-hidden rounded-3xl bg-primary text-white px-5 sm:px-10 py-14 md:py-16 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_32px_60px_-28px_rgba(0,0,0,0.9)]">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#dbe6f5]/20 transition-transform duration-500 group-hover:scale-110" />
-            <div className="pointer-events-none absolute -bottom-28 -left-20 h-56 w-56 rounded-full bg-[#8fb0cf]/45 transition-transform duration-500 group-hover:scale-110" />
+            <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1B2347] via-[#161d3b] to-[#131a33] border border-[#2D365F] text-white px-5 sm:px-10 py-14 md:py-16 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_32px_60px_-28px_rgba(0,0,0,0.9)]">
+            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#B7C1EC]/10 transition-transform duration-500 group-hover:scale-110" />
+            <div className="pointer-events-none absolute -bottom-28 -left-20 h-56 w-56 rounded-full bg-[#2A3460]/70 transition-transform duration-500 group-hover:scale-110" />
             <div className="relative">
             <h2 className="text-[clamp(1.2rem,6.2vw,1.875rem)] font-bold mb-6 font-mono">{"Initiate_Connection"}</h2>
             <p className="text-white/75 mb-10">
@@ -482,7 +482,7 @@ export default function Home() {
                   key={c.label}
                   href={c.href}
                   {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#eef2f6] text-[#121316] font-mono font-bold rounded-full hover:bg-white hover:scale-105 transition-all group"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#D8D2C7] text-[#131a33] font-mono font-bold rounded-full hover:bg-[#ece6da] hover:scale-105 transition-all group"
                 >
                   {c.icon}
                   {c.label}
@@ -524,7 +524,7 @@ function CodeLine({ name, value }: { name: string; value: React.ReactNode }) {
 
 const ACCENTS = {
   red: {
-    bar: "bg-gradient-to-r from-red-500 via-red-400/60 to-primary/40",
+    bar: "bg-gradient-to-r from-red-500 via-red-400/60 to-[#2A3460]/60",
     box: "bg-red-500/10 text-red-400 border-red-500/20",
     text: "text-red-400",
     tag: "bg-red-500/5 border-red-500/25 text-red-400",
@@ -533,7 +533,7 @@ const ACCENTS = {
     card: "border-red-500/25 shadow-[0_0_30px_rgba(239,68,68,0.10)] hover:border-red-500/50 hover:shadow-[0_0_45px_rgba(239,68,68,0.22)]",
   },
   blue: {
-    bar: "bg-gradient-to-r from-[#569cd6] via-[#569cd6]/60 to-primary/30",
+    bar: "bg-gradient-to-r from-[#569cd6] via-[#569cd6]/60 to-[#2A3460]/50",
     box: "bg-[#569cd6]/10 text-[#569cd6] border-[#569cd6]/25",
     text: "text-[#569cd6]",
     tag: "bg-[#569cd6]/5 border-[#569cd6]/25 text-[#569cd6]",
@@ -542,7 +542,7 @@ const ACCENTS = {
     card: "border-[#569cd6]/25 shadow-[0_0_30px_rgba(86,156,214,0.10)] hover:border-[#569cd6]/50 hover:shadow-[0_0_45px_rgba(86,156,214,0.22)]",
   },
   green: {
-    bar: "bg-gradient-to-r from-[#4ec9b0] via-[#4ec9b0]/60 to-primary/30",
+    bar: "bg-gradient-to-r from-[#4ec9b0] via-[#4ec9b0]/60 to-[#2A3460]/50",
     box: "bg-[#4ec9b0]/10 text-[#4ec9b0] border-[#4ec9b0]/25",
     text: "text-[#4ec9b0]",
     tag: "bg-[#4ec9b0]/5 border-[#4ec9b0]/25 text-[#4ec9b0]",
@@ -596,7 +596,7 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
                 transition={{ delay: i * 0.07 }}
                 className="flex items-start gap-3 p-4 bg-background rounded-lg border border-border/60"
               >
-                <div className={`${f.highlight ? a.text : "text-primary"} mt-0.5 shrink-0`}>{f.icon}</div>
+                <div className={`${f.highlight ? a.text : "text-[#B7C1EC]"} mt-0.5 shrink-0`}>{f.icon}</div>
                 <div>
                   <div className="text-sm font-bold mb-0.5">{f.label}</div>
                   <div className="text-xs text-muted-foreground font-mono">{f.desc}</div>
