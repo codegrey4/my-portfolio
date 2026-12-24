@@ -127,8 +127,10 @@ export default function Home() {
                   onClick={(e) => scrollTo(e, item.href)}
                   className={`whitespace-nowrap text-[13px] font-mono uppercase tracking-[0.1em] px-2.5 py-1.5 rounded transition-colors duration-200 ${
                     activeSection === item.href.slice(1)
-                      ? "text-primary bg-primary/10 border-b-2 border-primary"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-white bg-primary/20 border-b-2 border-[#B7C1EC]"
+                      : scrolled
+                        ? "text-white/80 hover:text-white"
+                        : "text-white hover:text-[#B7C1EC] [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]"
                   }`}
                 >
                   {item.name}
@@ -137,7 +139,7 @@ export default function Home() {
             </div>
             <a
               href="/work/"
-              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.1em] px-3 py-1.5 rounded-full bg-[#1b2a4a] border border-[#2f4672] transition-colors duration-200 text-[#dbe6f5] hover:bg-[#24386a] hover:text-white"
+              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono font-medium uppercase tracking-[0.05em] sm:tracking-[0.1em] px-3 py-1.5 rounded-full bg-[#1b2a4a] border border-[#3d5a94] transition-colors duration-200 text-white hover:bg-[#24386a] hover:text-white"
             >
               Websites ↗
             </a>
@@ -183,6 +185,7 @@ export default function Home() {
             fetchPriority="high"
             className="absolute inset-x-0 top-0 -z-20 w-full h-[62svh] lg:h-full object-cover object-[68%_center] lg:object-[center_center]"
           />
+          <div className="absolute inset-x-0 top-0 h-28 -z-10 bg-gradient-to-b from-[#0b1022]/85 to-transparent"></div>
           {/* readability + mood: ink-indigo wash on the left, fade into the page at the bottom */}
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(19,26,51,0.55)_0%,rgba(19,26,51,0)_22%,rgba(19,26,51,0.2)_45%,#131a33_66%)] lg:bg-[linear-gradient(to_right,rgba(19,26,51,0.92)_0%,rgba(19,26,51,0.7)_28%,rgba(19,26,51,0.12)_52%,rgba(19,26,51,0)_68%)]"></div>
           <div className="absolute inset-x-0 bottom-0 h-40 -z-10 bg-gradient-to-t from-background to-transparent"></div>
@@ -261,30 +264,6 @@ export default function Home() {
               </motion.div>
             </motion.div>
           </div>
-
-          {/* Websites showcase, layered over the workspace photo on desktop, stacked under the text on phones */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.5, ease: "easeOut" }}
-            className="relative z-10 px-4 md:px-8 pb-16 lg:p-0 lg:absolute lg:bottom-28 lg:right-8 lg:w-[22rem]"
-          >
-            <a
-              href="/work/"
-              className="group block w-full sm:max-w-sm lg:max-w-none rounded-2xl overflow-hidden border border-white/15 bg-[#131a33]/60 backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] relative transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:border-[#A9B1D1]/60"
-            >
-              <img
-                src="/work/brewaura.webp"
-                alt="Brew Aura, a sample café website"
-                className="w-full h-36 object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#131a33] via-transparent to-transparent"></div>
-              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-xs text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
-                <span>// Need a website? See what I build →</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </a>
-          </motion.div>
 
           {/* Scroll cue */}
           <a
