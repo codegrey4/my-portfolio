@@ -37,7 +37,7 @@ export const work: WorkItem[] = [
     live: "https://brewaura-cafe.vercel.app",
     github: "https://github.com/codegrey4/brew-aura",
     image: "/work/brewaura-card.webp",
-    theme: { bg: "#F5F0E8", line: "#E3D3B5", text: "#4A2F1C", soft: "#7A5C45", tag: "#E8DAC0", accent: "#8A5A36", accentText: "#FBF4E8" },
+    theme: { bg: "#1B2347", line: "#2D365F", text: "#F3EEE6", soft: "#A9B1D1", tag: "#2A3460", accent: "#D9A06B", accentText: "#2A1A0E" },
   },
   {
     id: "avera",
@@ -50,7 +50,7 @@ export const work: WorkItem[] = [
     live: "https://avera-ladies-salon.vercel.app",
     github: "https://github.com/codegrey4/avera-salon",
     image: "/work/avera-card.webp",
-    theme: { bg: "#F5F0E8", line: "#DDE5D8", text: "#26302B", soft: "#5E6B62", tag: "#E3EADF", accent: "#4F6B5A", accentText: "#FCFBF7" },
+    theme: { bg: "#1B2347", line: "#2D365F", text: "#F3EEE6", soft: "#A9B1D1", tag: "#2A3460", accent: "#8FB79F", accentText: "#10201A" },
   },
   {
     id: "twindragons",
@@ -63,7 +63,7 @@ export const work: WorkItem[] = [
     live: "https://twin-dragons-detailing.vercel.app",
     github: "https://github.com/codegrey4/twin-dragons-detailing",
     image: "/work/twindragons-card.webp",
-    theme: { bg: "#F5F0E8", line: "#E4D9CC", text: "#16171A", soft: "#5F5F66", tag: "#EBDDD3", accent: "#E3202B", accentText: "#FFFFFF" },
+    theme: { bg: "#1B2347", line: "#2D365F", text: "#F3EEE6", soft: "#A9B1D1", tag: "#2A3460", accent: "#E4202C", accentText: "#FFFFFF" },
   },
 ];
 
