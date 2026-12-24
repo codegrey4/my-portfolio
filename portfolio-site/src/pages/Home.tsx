@@ -5,10 +5,7 @@ import {
   Gamepad2,
   Trophy,
   Mail,
-  Activity,
-  Crosshair,
   Zap,
-  Target,
   Linkedin,
   Github,
   ExternalLink,
@@ -29,7 +26,6 @@ const TYPING_SPEED = "48 WPM";
 
 const navItems = [
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Sports", href: "#sports" },
   { name: "Contact", href: "#contact" },
@@ -41,9 +37,6 @@ const SPORTS_IMAGES = [
   "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
 ];
 
-
-const ABOUT_IMG =
-  "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80";
 
 type Logo = { src: string; alt: string };
 
@@ -274,105 +267,122 @@ export default function Home() {
         </section>
 
 
-        {/* ── ABOUT ── */}
-        <section id="about" className="py-16 md:py-20 max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        {/* ── ABOUT + SKILLS (one section) ── */}
+        <section id="about" className="relative isolate -mx-4 md:-mx-8 overflow-hidden">
+          {/* blueprint grid + soft blue glow, fading out at top and bottom */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10"
+            style={{
+              backgroundImage:
+                "radial-gradient(ellipse 600px 420px at 78% 30%, rgba(110,140,255,0.30), transparent 70%), radial-gradient(ellipse 500px 360px at 92% 85%, rgba(232,160,106,0.10), transparent 70%), linear-gradient(180deg, rgba(19,26,51,0.55), rgba(19,26,51,0.55)), linear-gradient(rgba(169,177,209,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(169,177,209,0.07) 1px, transparent 1px)",
+              backgroundSize: "auto, auto, auto, 56px 56px, 56px 56px",
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
+              maskImage: "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
+            }}
+          ></div>
+
+          <div className="max-w-6xl mx-auto px-4 md:px-8 py-20 md:py-28 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-3xl font-bold mb-6 font-mono border-l-4 border-primary pl-4">
-                {"<About_Me />"}
+              <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-5">— Get to know me</div>
+              <h2
+                className="leading-[0.9] mb-8"
+                style={{ fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" }}
+              >
+                <span className="block text-[clamp(2.8rem,14vw,5.5rem)]" style={{ color: "#f4efe6", letterSpacing: "-0.02em" }}>
+                  About
+                </span>
+                <span
+                  className="block text-[clamp(2.8rem,14vw,5.5rem)]"
+                  style={{ color: "transparent", WebkitTextStroke: "2.5px #B7C1EC", letterSpacing: "-0.02em" }}
+                >
+                  Me
+                </span>
               </h2>
-              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+              <p className="text-lg text-[#c4cae6] mb-5 leading-relaxed max-w-xl">
                 I'm an IT student with a relentless drive for technology and
                 competition. Whether I'm debugging logic, designing interactive experiences, or
                 running plays on the basketball court, I play to win.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-lg text-[#c4cae6] leading-relaxed max-w-xl">
                 Still leveling up as a dev: building things, picking up new languages, and having a
                 ton of fun turning random ideas into working projects. I also build websites for
                 small businesses, clean, fast, and actually made to bring in customers.
               </p>
 
-              <div className="grid grid-cols-2 gap-4 mt-8">
+              <div className="flex flex-wrap gap-2 mt-7">
+                {["Web Development", "Python", "SQL"].map((t) => (
+                  <span key={t} className="px-4 py-1.5 rounded-full bg-[#2A3460] text-[#B7C1EC] font-mono text-xs">
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 mt-9 border-y border-[#A9B1D1]/25">
                 {[
-                  { label: "Typing Speed", value: TYPING_SPEED, icon: <Activity /> },
-                  { label: "Accuracy", value: "97%", icon: <Target /> },
-                  { label: "Current Level", value: "Lvl 18", icon: <Zap /> },
-                  { label: "Class", value: "Dev/Athlete", icon: <Crosshair /> },
+                  { label: "Typing Speed", value: TYPING_SPEED },
+                  { label: "Accuracy", value: "97%" },
+                  { label: "Current Level", value: "Lvl 18" },
+                  { label: "Class", value: "Dev/Athlete" },
                 ].map((stat, i) => (
-                  <motion.div
+                  <div
                     key={stat.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.5 }}
-                    className="bg-card border border-border p-5 rounded-lg hover:border-primary/50 hover:-translate-y-2 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)] transition-[translate,box-shadow,border-color] duration-300 group relative overflow-hidden"
+                    className={`py-5 ${i % 2 === 1 ? "pl-5 border-l border-[#A9B1D1]/25" : ""} ${
+                      i > 0 ? "sm:pl-5 sm:border-l sm:border-[#A9B1D1]/25" : ""
+                    } ${i >= 2 ? "border-t border-[#A9B1D1]/25 sm:border-t-0" : ""}`}
                   >
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                    <div className="text-primary mb-3 w-5 h-5">{stat.icon}</div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-foreground mb-1">{stat.value}</div>
-                    <div className="text-xs font-mono text-muted-foreground uppercase">{stat.label}</div>
-                  </motion.div>
+                    <div className="text-xl sm:text-base lg:text-lg font-bold font-mono text-[#f4efe6] mb-1 whitespace-nowrap">{stat.value}</div>
+                    <div className="text-[11px] font-mono text-[#A9B1D1] uppercase tracking-[0.12em]">{stat.label}</div>
+                  </div>
                 ))}
               </div>
             </motion.div>
 
+            {/* Skills panel */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="relative"
+              id="skills"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="rounded-3xl border border-white/15 bg-[#131a33]/65 backdrop-blur-xl p-7 md:p-9 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]"
             >
-              <div className="relative rounded-xl overflow-hidden border border-border aspect-[4/3]">
-                <img src={ABOUT_IMG} alt="Coding workspace" className="w-full h-full object-cover opacity-80" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
-                <div className="absolute bottom-4 left-4 font-mono text-xs text-primary bg-background/70 px-3 py-1 rounded border border-primary/20">
-                  // current_status: building
-                </div>
-              </div>
-              <div className="absolute -top-3 -right-3 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
-              <div className="absolute -bottom-3 -left-3 w-16 h-16 bg-primary/5 rounded-full blur-xl"></div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── SKILLS ── */}
-        <section id="skills" className="py-16 md:py-20 max-w-6xl mx-auto relative">
-          <h2 className="text-3xl font-bold mb-12 font-mono text-center">{"System_Capabilities"}</h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {skills.map((skill, i) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.4 }}
-                className={`p-6 rounded-xl border ${
-                  skill.learning ? "border-dashed border-primary/50 bg-primary/5" : "border-border bg-card"
-                } hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)] transition-[translate,box-shadow,border-color] duration-300`}
+              <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1]">System capabilities</div>
+              <h3
+                className="text-3xl text-[#f4efe6] mt-2 mb-5"
+                style={{ fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" }}
               >
-                <div className="flex justify-between items-start mb-4">
-                  <div className="flex items-center gap-3 h-10">
+                Skills
+              </h3>
+              {skills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className={`flex items-center gap-5 py-4 border-t ${
+                    skill.learning ? "border-dashed border-[#A9B1D1]/25" : "border-[#A9B1D1]/20"
+                  }`}
+                >
+                  <div className="flex items-center gap-3 shrink-0">
                     {skill.logos.map((l) => (
-                      <img key={l.alt} src={l.src} alt={l.alt} width={LOGO_SIZE} height={LOGO_SIZE} className="object-contain" />
+                      <img key={l.alt} src={l.src} alt={l.alt} width={LOGO_SIZE + 8} height={LOGO_SIZE + 8} className="object-contain" />
                     ))}
                   </div>
+                  <div className="min-w-0">
+                    <div className="text-xl font-bold text-[#f4efe6]">{skill.name}</div>
+                    <div className="text-sm font-mono text-[#A9B1D1]">{skill.desc}</div>
+                  </div>
                   {skill.learning && (
-                    <span className="text-[10px] uppercase font-mono px-2 py-1 bg-primary/20 text-primary rounded-full animate-pulse">
+                    <span className="ml-auto text-[10px] uppercase font-mono tracking-wider px-3 py-1.5 bg-[#B7C1EC]/15 text-[#B7C1EC] rounded-full animate-pulse">
                       Loading...
                     </span>
                   )}
                 </div>
-                <h3 className="text-xl font-bold mb-2">{skill.name}</h3>
-                <p className="text-sm text-muted-foreground font-mono">{skill.desc}</p>
-              </motion.div>
-            ))}
+              ))}
+            </motion.div>
           </div>
         </section>
 
