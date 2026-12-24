@@ -186,25 +186,9 @@ export default function Work() {
             </div>
           </div>
 
-          <a
-            href="#sample"
-            aria-label="Scroll to the samples"
-            className="absolute bottom-7 left-4 md:left-8 flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase text-beige/80 hover:text-beige transition-colors"
-          >
-            <span className="h-7 w-px bg-beige/50" /> Scroll
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-[#e8a06a]/60 text-[#e8a06a]">
-              <ArrowDown className="w-4 h-4" />
-            </span>
-          </a>
         </section>
 
         <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8">
-        <div className="flex items-center gap-4 text-[#e8a06a]/80" aria-hidden="true">
-          <span className="h-px flex-1 bg-beige/25" />
-          <span className="text-lg leading-none">✦</span>
-          <span className="h-px flex-1 bg-beige/25" />
-        </div>
-
         <section id="sample" className="scroll-mt-24 py-16 md:py-20">
           <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-10">Sample websites</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
