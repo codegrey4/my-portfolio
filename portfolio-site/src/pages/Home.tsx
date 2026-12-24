@@ -183,14 +183,14 @@ export default function Home() {
             alt=""
             aria-hidden="true"
             fetchPriority="high"
-            className="absolute inset-x-0 top-0 -z-20 w-full h-[62svh] lg:h-full object-cover object-[68%_center] lg:object-[center_center]"
+            className="absolute inset-x-0 top-0 -z-20 w-full h-[74svh] lg:h-full object-cover object-[63%_center] lg:object-[center_center]"
           />
           <div className="absolute inset-x-0 top-0 h-28 -z-10 bg-gradient-to-b from-[#0b1022]/85 to-transparent"></div>
           {/* readability + mood: ink-indigo wash on the left, fade into the page at the bottom */}
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(19,26,51,0.55)_0%,rgba(19,26,51,0)_22%,rgba(19,26,51,0.2)_45%,#131a33_66%)] lg:bg-[linear-gradient(to_right,rgba(19,26,51,0.92)_0%,rgba(19,26,51,0.7)_28%,rgba(19,26,51,0.12)_52%,rgba(19,26,51,0)_68%)]"></div>
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(19,26,51,0.45)_0%,rgba(19,26,51,0.05)_22%,rgba(19,26,51,0.3)_44%,rgba(19,26,51,0.88)_62%,#131a33_76%)] lg:bg-[linear-gradient(to_right,rgba(19,26,51,0.92)_0%,rgba(19,26,51,0.7)_28%,rgba(19,26,51,0.12)_52%,rgba(19,26,51,0)_68%)]"></div>
           <div className="absolute inset-x-0 bottom-0 h-40 -z-10 bg-gradient-to-t from-background to-transparent"></div>
 
-          <div className="relative flex-1 flex items-center w-full px-4 md:px-8 pt-[42svh] pb-6 lg:pt-24 lg:pb-28">
+          <div className="relative flex-1 flex items-end lg:items-center w-full px-4 md:px-8 pt-24 pb-12 lg:pt-24 lg:pb-28">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -253,13 +253,6 @@ export default function Home() {
                 >
                   Get a website
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <a
-                  href="#about"
-                  onClick={(e) => scrollTo(e, "#about")}
-                  className="inline-flex items-center rounded-full border border-white/30 text-[#f4efe6] px-7 py-3 font-mono text-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#A9B1D1] hover:text-[#A9B1D1]"
-                >
-                  About me
                 </a>
               </motion.div>
             </motion.div>
