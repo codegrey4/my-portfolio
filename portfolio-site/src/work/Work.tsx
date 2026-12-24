@@ -66,7 +66,7 @@ function Card({ item }: { item: WorkItem }) {
 }
 
 const NAV = [
-  ["Sample", "sample"],
+  ["Explore", "sample"],
   ["Contact", "contact"],
 ] as const;
 
@@ -190,7 +190,7 @@ export default function Work() {
 
         <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8">
         <section id="sample" className="scroll-mt-24 py-16 md:py-20">
-          <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-10">Sample websites</h2>
+          <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-beige/70 mb-10">Explore</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {work
               .filter((w) => w.type === "Sample")
