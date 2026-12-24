@@ -166,7 +166,7 @@ export default function Work() {
             className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_50%] md:object-center"
           />
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 -z-10 bg-gradient-to-b from-navy/80 to-transparent" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/90 via-navy/55 to-navy/30 md:bg-gradient-to-r md:from-navy/95 md:via-navy/35 md:to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/90 via-navy/55 to-navy/30 md:bg-[linear-gradient(to_right,rgba(19,26,51,0.92)_0%,rgba(19,26,51,0.45)_32%,rgba(19,26,51,0)_58%)]" />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[14%] bg-gradient-to-t from-navy to-transparent" />
 
           <div className="w-full max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 pt-10 pb-28 md:py-24">
