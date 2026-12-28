@@ -138,7 +138,7 @@ export default function Home() {
             </a>
             <button
               type="button"
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-border/60 text-foreground"
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-[#3A4577] bg-[#1B2347] text-[#f4efe6] transition-colors duration-200 hover:bg-[#2A3460]"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((o) => !o)}
@@ -148,19 +148,24 @@ export default function Home() {
           </div>
         </nav>
         {menuOpen && (
-          <div className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur-md px-4 py-3 flex flex-col">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => { setMenuOpen(false); scrollTo(e, item.href); }}
-                className={`font-mono text-sm uppercase tracking-[0.1em] py-3 ${
-                  activeSection === item.href.slice(1) ? "text-primary" : "text-muted-foreground"
-                }`}
-              >
-                {item.name}
-              </a>
-            ))}
+          <div className="md:hidden border-t border-[#2D365F] bg-gradient-to-b from-[#131a33]/95 to-[#0b1022]/95 backdrop-blur-md px-4 pt-2 pb-4 flex flex-col">
+            {navItems.map((item) => {
+              const active = activeSection === item.href.slice(1);
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(e) => { setMenuOpen(false); scrollTo(e, item.href); }}
+                  className={`font-mono text-sm uppercase tracking-[0.14em] py-3.5 px-3 -mx-1 rounded-lg border-l-2 transition-colors ${
+                    active
+                      ? "text-[#f4efe6] bg-[#2A3460]/50 border-[#B7C1EC]"
+                      : "text-[#A9B1D1] border-transparent hover:text-[#f4efe6]"
+                  }`}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
           </div>
         )}
       </header>
