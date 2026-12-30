@@ -411,10 +411,19 @@ export default function Home() {
             </h2>
           </div>
 
-          <ProjectShowroom project={projects[0]} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 mt-14 md:mt-24">
+          <div className="relative">
+            <div
+              aria-hidden
+              className="hidden md:block absolute -top-16 left-0 text-[clamp(6rem,20vw,13rem)] leading-none select-none pointer-events-none"
+              style={{ ...ARCHIVO, color: "transparent", WebkitTextStroke: "2px rgba(183,193,236,0.25)", letterSpacing: "-0.04em" }}
+            >
+              01
+            </div>
+            <ProjectCard project={projects[0]} index={0} lead />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mt-4 md:mt-6">
             {projects.slice(1).map((p, i) => (
-              <ProjectPoster key={p.id} project={p} index={i + 1} />
+              <ProjectCard key={p.id} project={p} index={i + 1} />
             ))}
           </div>
         </section>
@@ -574,97 +583,62 @@ function ProjectLinks({ p, solidGithub }: { p: Project; solidGithub?: boolean })
   );
 }
 
-/** Lead project: big photo on the left, text overlapping on the right. */
-function ProjectShowroom({ project: p }: { project: Project }) {
+/** One card style for every project: photo behind, dark gradient, text on top. */
+function ProjectCard({ project: p, index, lead }: { project: Project; index: number; lead?: boolean }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="relative"
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className={`relative isolate overflow-hidden rounded-[28px] bg-[#060a1b] flex flex-col justify-end min-h-[34rem] p-6 sm:p-8 md:p-10 ${
+        lead ? "lg:min-h-[29rem] lg:flex-row lg:items-center lg:justify-end" : "md:min-h-[30rem]"
+      }`}
     >
+      <img
+        src={p.image}
+        alt=""
+        loading="lazy"
+        className={`absolute inset-x-0 top-0 w-full object-cover -z-20 ${
+          lead
+            ? "aspect-video h-auto [-webkit-mask-image:linear-gradient(180deg,#000_60%,transparent)] [mask-image:linear-gradient(180deg,#000_60%,transparent)] lg:aspect-auto lg:h-full lg:w-[66%] lg:right-auto lg:left-0 lg:[-webkit-mask-image:none] lg:[mask-image:none]"
+            : "h-full"
+        }`}
+      />
       <div
-        aria-hidden
-        className="hidden md:block absolute -top-16 left-0 text-[clamp(6rem,20vw,13rem)] leading-none select-none pointer-events-none"
-        style={{ ...ARCHIVO, color: "transparent", WebkitTextStroke: "2px rgba(183,193,236,0.25)", letterSpacing: "-0.04em" }}
-      >
-        01
-      </div>
-      <div className="relative flex flex-col lg:flex-row lg:items-center">
-        <div className="relative lg:w-[64%] shrink-0">
-          <img
-            src={p.image}
-            alt=""
-            loading="lazy"
-            className="w-full aspect-[16/10] object-cover rounded-3xl [-webkit-mask-image:linear-gradient(180deg,#000_62%,transparent)] [mask-image:linear-gradient(180deg,#000_62%,transparent)] lg:[-webkit-mask-image:linear-gradient(90deg,#000_58%,transparent)] lg:[mask-image:linear-gradient(90deg,#000_58%,transparent)]"
-          />
+        className={`absolute inset-0 -z-10 ${
+          lead
+            ? "bg-gradient-to-t from-[#060a1b] from-[40%] to-[#060a1b]/0 to-[75%] lg:bg-gradient-to-l lg:from-[#060a1b] lg:from-[36%] lg:to-[#060a1b]/0 lg:to-[58%]"
+            : "bg-gradient-to-t from-[#0b1022]/95 via-[#0b1022]/80 via-[50%] to-[#0b1022]/5"
+        }`}
+      />
+      <div className={lead ? "lg:w-[46%]" : ""}>
+        <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-2">
+          {String(index + 1).padStart(2, "0")} · {p.subtitle.split(/ — | & /)[0]} · {p.date}
         </div>
-        <div className="relative -mt-14 sm:-mt-20 lg:mt-0 lg:-ml-[10%] lg:w-[46%] px-1 sm:px-0">
-          <h3
-            className="text-[clamp(2.6rem,9vw,4.2rem)] leading-[1.05] mb-3"
-            style={{ ...ARCHIVO, color: "#f4efe6", letterSpacing: "-0.02em" }}
-          >
-            {p.title}
-          </h3>
-          <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-4">
-            {p.subtitle} · {p.date}
-          </div>
-          <p className="text-[#c4cae6] leading-relaxed mb-5 max-w-lg">{p.blurb}</p>
-          {p.features && (
-            <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-[#A9B1D1] mb-3">
-              {p.features.slice(0, 3).map((f) => (
-                <span key={f.label}>+ {f.label}</span>
-              ))}
-            </div>
+        <h3
+          className={`mb-3 leading-[1.05] ${
+            lead ? "text-[clamp(2.4rem,8vw,3.6rem)]" : "text-[clamp(1.7rem,6vw,2.3rem)]"
+          }`}
+          style={{ ...ARCHIVO, color: "#f4efe6", letterSpacing: "-0.02em" }}
+        >
+          {p.title}
+        </h3>
+        <p className="text-[#c4cae6] text-sm sm:text-base leading-relaxed mb-4 max-w-lg">{p.blurb}</p>
+        <div className="flex flex-wrap gap-2 mb-5">
+          {p.tech.map((t) => (
+            <span key={t} className="px-3 py-1 rounded-full bg-[#2A3460] text-[#B7C1EC] font-mono text-[11px]">
+              {t}
+            </span>
+          ))}
+          {p.extraBadge && (
+            <span className="px-3 py-1 rounded-full bg-[#1c4a3c] text-[#7fe0b5] font-mono text-[11px]">
+              {p.extraBadge}
+            </span>
           )}
-          <div className="flex flex-wrap gap-2 mb-6">
-            {p.tech.map((t) => (
-              <span key={t} className="px-3 py-1 rounded-full bg-[#2A3460] text-[#B7C1EC] font-mono text-[11px]">
-                {t}
-              </span>
-            ))}
-          </div>
-          <ProjectLinks p={p} solidGithub />
         </div>
+        <ProjectLinks p={p} solidGithub={!p.demo} />
       </div>
-    </motion.article>
-  );
-}
-
-/** Secondary projects: a poster with a giant outlined word instead of a screenshot. */
-function ProjectPoster({ project: p, index }: { project: Project; index: number }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: (index - 1) * 0.1 }}
-      className="relative isolate overflow-hidden rounded-[30px] bg-[#0b1022] min-h-[28rem] md:min-h-[30rem] flex flex-col justify-end p-7 sm:p-8 md:p-11"
-    >
-      <img src={p.image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover -z-20" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b1022]/95 via-[#0b1022]/80 via-[50%] to-[#0b1022]/5" />
-      <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-2">
-        {String(index + 1).padStart(2, "0")} · {p.subtitle.split(/ — | & /)[0]} · {p.date}
-      </div>
-      <h3
-        className="text-[clamp(1.7rem,6vw,2.5rem)] leading-[1.05] mb-3"
-        style={{ ...ARCHIVO, color: "#f4efe6", letterSpacing: "-0.02em" }}
-      >
-        {p.title}
-      </h3>
-      <p className="text-[#c4cae6] text-sm sm:text-base leading-relaxed mb-5 max-w-md">{p.blurb}</p>
-      <div className="flex flex-wrap gap-2 mb-5">
-        {p.tech.map((t) => (
-          <span key={t} className="px-3 py-1 rounded-full bg-[#2A3460]/80 text-[#B7C1EC] font-mono text-[11px]">
-            {t}
-          </span>
-        ))}
-        {p.extraBadge && (
-          <span className="px-3 py-1 rounded-full bg-[#1c4a3c] text-[#7fe0b5] font-mono text-[11px]">{p.extraBadge}</span>
-        )}
-      </div>
-      <ProjectLinks p={p} />
     </motion.article>
   );
 }
