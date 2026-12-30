@@ -545,11 +545,6 @@ function CodeLine({ name, value }: { name: string; value: React.ReactNode }) {
   );
 }
 
-const POSTER_BG = [
-  "bg-[radial-gradient(ellipse_at_20%_10%,rgba(110,140,255,0.45),transparent_60%),linear-gradient(160deg,#1f2a5c,#131a33)]",
-  "bg-[radial-gradient(ellipse_at_80%_10%,rgba(232,160,106,0.25),transparent_55%),linear-gradient(160deg,#2a2f66,#131a33)]",
-];
-
 const BTN =
   "inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold px-5 py-2.5 rounded-full transition-colors";
 const BTN_SOLID = "bg-[#D8D2C7] text-[#131a33] hover:bg-[#ece6da]";
@@ -645,15 +640,10 @@ function ProjectPoster({ project: p, index }: { project: Project; index: number 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: (index - 1) * 0.1 }}
-      className={`relative isolate overflow-hidden rounded-[30px] min-h-[28rem] md:min-h-[30rem] flex flex-col justify-end p-7 sm:p-8 md:p-11 ${POSTER_BG[(index - 1) % POSTER_BG.length]}`}
+      className="relative isolate overflow-hidden rounded-[30px] bg-[#0b1022] min-h-[28rem] md:min-h-[30rem] flex flex-col justify-end p-7 sm:p-8 md:p-11"
     >
-      <div
-        aria-hidden
-        className="absolute left-5 md:left-9 top-3 md:top-5 -z-10 leading-none whitespace-nowrap select-none pointer-events-none text-[min(21vw,8.5rem)] sm:text-[min(11vw,8.5rem)]"
-        style={{ ...ARCHIVO, color: "transparent", WebkitTextStroke: "2.5px rgba(183,193,236,0.45)", letterSpacing: "-0.04em" }}
-      >
-        {p.word}
-      </div>
+      <img src={p.image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover -z-20" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b1022]/95 via-[#0b1022]/80 via-[50%] to-[#0b1022]/5" />
       <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-2">
         {String(index + 1).padStart(2, "0")} · {p.subtitle.split(/ — | & /)[0]} · {p.date}
       </div>
