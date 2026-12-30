@@ -392,38 +392,17 @@ export default function Home() {
 
         {/* ── PROJECTS ── (tiles come from src/data/projects.tsx) */}
         <section id="projects" className="relative py-16 md:py-24 max-w-6xl mx-auto">
-          <div className="mb-10 md:mb-14">
-            <div className="font-mono text-xs md:text-sm uppercase tracking-[0.25em] text-[#A9B1D1] mb-5">
-              — Selected work
-            </div>
-            <h2
-              style={{ fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" }}
-            >
-              <span className="block text-[clamp(2.8rem,12vw,5.5rem)] leading-[0.95]" style={{ color: "#f4efe6", letterSpacing: "-0.02em" }}>
-                Featured
-              </span>
-              <span
-                className="block text-[clamp(2.8rem,12vw,5.5rem)] leading-[1.05]"
-                style={{ color: "transparent", WebkitTextStroke: "2.5px #B7C1EC", letterSpacing: "-0.02em" }}
-              >
-                Projects
-              </span>
-            </h2>
-          </div>
+          <h2
+            className="mb-12 md:mb-16 text-[clamp(2.4rem,9.5vw,4.5rem)] leading-[1.05]"
+            style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}
+          >
+            <span style={{ color: "#f4efe6" }}>Featured </span>
+            <span style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC" }}>Projects</span>
+          </h2>
 
-          <div className="relative">
-            <div
-              aria-hidden
-              className="hidden md:block absolute -top-16 left-0 text-[clamp(6rem,20vw,13rem)] leading-none select-none pointer-events-none"
-              style={{ ...ARCHIVO, color: "transparent", WebkitTextStroke: "2px rgba(183,193,236,0.25)", letterSpacing: "-0.04em" }}
-            >
-              01
-            </div>
-            <ProjectCard project={projects[0]} index={0} lead />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mt-4 md:mt-6">
-            {projects.slice(1).map((p, i) => (
-              <ProjectCard key={p.id} project={p} index={i + 1} />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 px-2 md:px-0">
+            {projects.map((p, i) => (
+              <Polaroid key={p.id} project={p} index={i} />
             ))}
           </div>
         </section>
@@ -554,90 +533,64 @@ function CodeLine({ name, value }: { name: string; value: React.ReactNode }) {
   );
 }
 
-const BTN =
-  "inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold px-5 py-2.5 rounded-full transition-colors";
-const BTN_SOLID = "bg-[#D8D2C7] text-[#131a33] hover:bg-[#ece6da]";
-const BTN_LINE = "border border-[#3A4577] text-[#f4efe6] hover:bg-[#2A3460]/60";
 const ARCHIVO = { fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" } as const;
 
-function ProjectLinks({ p, solidGithub }: { p: Project; solidGithub?: boolean }) {
-  return (
-    <div className="flex flex-wrap gap-3">
-      {p.demo && (
-        <a href={p.demo} target="_blank" rel="noopener noreferrer" className={`${BTN} ${BTN_SOLID}`}>
-          {p.demoLabel ?? "Live demo"}
-          {p.demoLabel ? <Play className="w-3.5 h-3.5" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
-        </a>
-      )}
-      {p.github && (
-        <a
-          href={p.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${BTN} ${solidGithub ? BTN_SOLID : BTN_LINE}`}
-        >
-          GitHub <ArrowUpRight className="w-3.5 h-3.5" />
-        </a>
-      )}
-    </div>
-  );
-}
+const TILTS = [
+  { rotate: -3.5, offset: "md:mt-0" },
+  { rotate: 2.5, offset: "md:mt-14" },
+  { rotate: -2, offset: "md:mt-2" },
+];
 
-/** One card style for every project: photo behind, dark gradient, text on top. */
-function ProjectCard({ project: p, index, lead }: { project: Project; index: number; lead?: boolean }) {
+/** A project as a taped-on instant photo. */
+function Polaroid({ project: p, index }: { project: Project; index: number }) {
+  const t = TILTS[index % TILTS.length];
+  const btn = "inline-flex items-center gap-1.5 text-xs font-mono font-bold px-4 py-2 rounded-full transition-colors";
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 30, rotate: t.rotate * 2 }}
+      whileInView={{ opacity: 1, y: 0, rotate: t.rotate }}
+      whileHover={{ rotate: 0, y: -6, scale: 1.02 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className={`relative isolate overflow-hidden rounded-[28px] bg-[#060a1b] flex flex-col justify-end min-h-[34rem] p-6 sm:p-8 md:p-10 ${
-        lead ? "lg:min-h-[29rem] lg:flex-row lg:items-center lg:justify-end" : "md:min-h-[30rem]"
-      }`}
+      transition={{ duration: 0.6, delay: index * 0.12 }}
+      className={`polaroid relative bg-[#f4efe6] text-[#131a33] rounded-[4px] p-3.5 pb-5 shadow-[0_40px_60px_-24px_rgba(0,0,0,0.9)] ${t.offset}`}
     >
-      <img
-        src={p.image}
-        alt=""
-        loading="lazy"
-        className={`absolute inset-x-0 top-0 w-full object-cover -z-20 ${
-          lead
-            ? "aspect-video h-auto [-webkit-mask-image:linear-gradient(180deg,#000_60%,transparent)] [mask-image:linear-gradient(180deg,#000_60%,transparent)] lg:aspect-auto lg:h-full lg:w-[66%] lg:right-auto lg:left-0 lg:[-webkit-mask-image:none] lg:[mask-image:none]"
-            : "h-full"
-        }`}
-      />
       <div
-        className={`absolute inset-0 -z-10 ${
-          lead
-            ? "bg-gradient-to-t from-[#060a1b] from-[40%] to-[#060a1b]/0 to-[75%] lg:bg-gradient-to-l lg:from-[#060a1b] lg:from-[36%] lg:to-[#060a1b]/0 lg:to-[58%]"
-            : "bg-gradient-to-t from-[#0b1022]/95 via-[#0b1022]/80 via-[50%] to-[#0b1022]/5"
-        }`}
+        aria-hidden
+        className="absolute left-1/2 -top-4 h-7 w-24 -translate-x-1/2 bg-[#D8D2C7]/80"
+        style={{ transform: `translateX(-50%) rotate(${index % 2 ? 4 : -3}deg)` }}
       />
-      <div className={lead ? "lg:w-[46%]" : ""}>
-        <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-2">
-          {String(index + 1).padStart(2, "0")} · {p.subtitle.split(/ — | & /)[0]} · {p.date}
-        </div>
-        <h3
-          className={`mb-3 leading-[1.05] ${
-            lead ? "text-[clamp(2.4rem,8vw,3.6rem)]" : "text-[clamp(1.7rem,6vw,2.3rem)]"
-          }`}
-          style={{ ...ARCHIVO, color: "#f4efe6", letterSpacing: "-0.02em" }}
-        >
-          {p.title}
-        </h3>
-        <p className="text-[#c4cae6] text-sm sm:text-base leading-relaxed mb-4 max-w-lg">{p.blurb}</p>
-        <div className="flex flex-wrap gap-2 mb-5">
-          {p.tech.map((t) => (
-            <span key={t} className="px-3 py-1 rounded-full bg-[#2A3460] text-[#B7C1EC] font-mono text-[11px]">
-              {t}
-            </span>
-          ))}
-          {p.extraBadge && (
-            <span className="px-3 py-1 rounded-full bg-[#1c4a3c] text-[#7fe0b5] font-mono text-[11px]">
-              {p.extraBadge}
-            </span>
-          )}
-        </div>
-        <ProjectLinks p={p} solidGithub={!p.demo} />
+      <img src={p.image} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover rounded-[2px]" />
+      <h3 className="text-2xl leading-[1.1] mt-4 mb-1.5" style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}>
+        {p.title}
+      </h3>
+      <p className="text-sm opacity-75 mb-1">{p.subtitle}</p>
+      <p className="font-mono text-[11px] uppercase tracking-wider opacity-60 mb-3">{p.tech.join(" · ")}</p>
+      <div className="flex flex-wrap gap-2">
+        {p.demo && (
+          <a
+            href={p.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${btn} bg-[#131a33] text-[#f4efe6] hover:bg-[#2A3460]`}
+          >
+            {p.demoLabel ?? "Live demo"}
+            {p.demoLabel ? <Play className="w-3 h-3" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
+          </a>
+        )}
+        {p.github && (
+          <a
+            href={p.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${btn} ${
+              p.demo
+                ? "border-[1.5px] border-[#131a33] hover:bg-[#131a33]/10"
+                : "bg-[#131a33] text-[#f4efe6] hover:bg-[#2A3460]"
+            }`}
+          >
+            GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        )}
       </div>
     </motion.article>
   );

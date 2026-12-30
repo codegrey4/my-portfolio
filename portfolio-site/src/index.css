@@ -50,3 +50,11 @@
     animation: none;
   }
 }
+
+/* Coloured first word in project titles (see src/data/projects.tsx) */
+[data-accent="red"] { color: #f87171; }
+[data-accent="blue"] { color: #569cd6; }
+[data-accent="green"] { color: #4ec9b0; }
+.polaroid [data-accent="red"] { color: #e0534f; }
+.polaroid [data-accent="blue"] { color: #2f6fb8; }
+.polaroid [data-accent="green"] { color: #1f8f78; }

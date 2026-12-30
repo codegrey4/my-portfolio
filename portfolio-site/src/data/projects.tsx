@@ -54,7 +54,7 @@ export const projects: Project[] = [
     id: "revzone",
     title: (
       <>
-        <span className="text-red-400">Rev</span>Zone
+        <span data-accent="red">Rev</span>Zone
       </>
     ),
     subtitle: "Digital Sports Car Showroom",
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     id: "jobform",
     title: (
       <>
-        <span className="text-[#569cd6]">Job</span> Application Form
+        <span data-accent="blue">Application</span> Form
       </>
     ),
     subtitle: "Hand-coded web form — HTML & CSS",
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     id: "kickboxing",
     title: (
       <>
-        <span className="text-[#4ec9b0]">Kickboxing</span> Class Simulation
+        <span data-accent="green">Kickboxing</span> Simulation
       </>
     ),
     subtitle: "Python simulation & data analysis",
