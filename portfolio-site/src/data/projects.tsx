@@ -39,6 +39,10 @@ export type Project = {
   demo?: string;
   /** Optional button label for the demo link, e.g. "Watch Demo". Defaults to "Live Demo". */
   demoLabel?: string;
+  /** Photo used behind the project tile (file in public/projects). */
+  image: string;
+  /** Short line shown on the tile. */
+  blurb: string;
 };
 
 /*
@@ -70,6 +74,9 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "Tkinter", "MySQL", "OOP"],
     github: "https://github.com/codegrey4/RevZone",
+    image: "/projects/revzone.jpg",
+    blurb:
+      "Browse sports cars by type: Electric, Hybrid or Petrol. Specs, eco-performance data, a wishlist and test-drive booking, backed by MySQL.",
   },
   {
     id: "jobform",
@@ -94,6 +101,8 @@ export const projects: Project[] = [
     extraBadge: "From scratch",
     github: "https://github.com/codegrey4/JobApplicationForm",
     demo: "https://codegrey4.github.io/JobApplicationForm/",
+    image: "/projects/job-form.jpg",
+    blurb: "Hand-coded in HTML and CSS: no generators, no templates, no frameworks.",
   },
 
   {
@@ -122,5 +131,7 @@ export const projects: Project[] = [
     github: "https://github.com/codegrey4/martial-arts-simulation",
     demo: "/kickboxing-demo.mp4",
     demoLabel: "Watch Demo",
+    image: "/projects/kickboxing.jpg",
+    blurb: "A kickboxing class with belt ranks and sparring, plus graphs of how the class went.",
   },
 ];
