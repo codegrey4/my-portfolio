@@ -39,8 +39,10 @@ export type Project = {
   demo?: string;
   /** Optional button label for the demo link, e.g. "Watch Demo". Defaults to "Live Demo". */
   demoLabel?: string;
-  /** Photo used behind the project tile (file in public/projects). */
-  image: string;
+  /** Photo for the project (file in public/projects). Only the lead project uses one. */
+  image?: string;
+  /** Big outlined word shown on the poster tile, e.g. "HTML". */
+  word?: string;
   /** Short line shown on the tile. */
   blurb: string;
 };
@@ -101,8 +103,8 @@ export const projects: Project[] = [
     extraBadge: "From scratch",
     github: "https://github.com/codegrey4/JobApplicationForm",
     demo: "https://codegrey4.github.io/JobApplicationForm/",
-    image: "/projects/job-form.jpg",
-    blurb: "Hand-coded in HTML and CSS: no generators, no templates, no frameworks.",
+    word: "HTML",
+    blurb: "Built from scratch in HTML and CSS: no generators, no templates, no frameworks.",
   },
 
   {
@@ -131,7 +133,7 @@ export const projects: Project[] = [
     github: "https://github.com/codegrey4/martial-arts-simulation",
     demo: "/kickboxing-demo.mp4",
     demoLabel: "Watch Demo",
-    image: "/projects/kickboxing.jpg",
+    word: "SIM",
     blurb: "A kickboxing class with belt ranks and sparring, plus graphs of how the class went.",
   },
 ];

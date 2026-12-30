@@ -411,9 +411,10 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] lg:grid-rows-2 gap-4">
-            {projects.map((p, i) => (
-              <ProjectTile key={p.id} project={p} index={i} />
+          <ProjectShowroom project={projects[0]} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 mt-14 md:mt-24">
+            {projects.slice(1).map((p, i) => (
+              <ProjectPoster key={p.id} project={p} index={i + 1} />
             ))}
           </div>
         </section>
@@ -544,95 +545,136 @@ function CodeLine({ name, value }: { name: string; value: React.ReactNode }) {
   );
 }
 
-function ProjectTile({ project: p, index }: { project: Project; index: number }) {
-  const big = index === 0;
-  const btn =
-    "inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold px-5 py-2.5 rounded-full transition-colors";
+const POSTER_BG = [
+  "bg-[radial-gradient(ellipse_at_20%_10%,rgba(110,140,255,0.45),transparent_60%),linear-gradient(160deg,#1f2a5c,#131a33)]",
+  "bg-[radial-gradient(ellipse_at_80%_10%,rgba(232,160,106,0.25),transparent_55%),linear-gradient(160deg,#2a2f66,#131a33)]",
+];
+
+const BTN =
+  "inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold px-5 py-2.5 rounded-full transition-colors";
+const BTN_SOLID = "bg-[#D8D2C7] text-[#131a33] hover:bg-[#ece6da]";
+const BTN_LINE = "border border-[#3A4577] text-[#f4efe6] hover:bg-[#2A3460]/60";
+const ARCHIVO = { fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" } as const;
+
+function ProjectLinks({ p, solidGithub }: { p: Project; solidGithub?: boolean }) {
+  return (
+    <div className="flex flex-wrap gap-3">
+      {p.demo && (
+        <a href={p.demo} target="_blank" rel="noopener noreferrer" className={`${BTN} ${BTN_SOLID}`}>
+          {p.demoLabel ?? "Live demo"}
+          {p.demoLabel ? <Play className="w-3.5 h-3.5" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
+        </a>
+      )}
+      {p.github && (
+        <a
+          href={p.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${BTN} ${solidGithub ? BTN_SOLID : BTN_LINE}`}
+        >
+          GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** Lead project: big photo on the left, text overlapping on the right. */
+function ProjectShowroom({ project: p }: { project: Project }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className={`relative isolate overflow-hidden rounded-[28px] bg-[#0b1022] flex flex-col justify-end ${
-        big ? "lg:row-span-2 min-h-[34rem] lg:min-h-[40rem]" : "min-h-[26rem]"
-      }`}
+      transition={{ duration: 0.6 }}
+      className="relative"
     >
-      <img
-        src={p.image}
-        alt=""
-        loading="lazy"
-        className={`absolute inset-x-0 top-0 w-full object-cover -z-20 ${
-          big ? "aspect-[3/2] h-auto object-center" : "h-full"
-        }`}
-        style={
-          big
-            ? { WebkitMaskImage: "linear-gradient(180deg,#000 70%,transparent)", maskImage: "linear-gradient(180deg,#000 70%,transparent)" }
-            : undefined
-        }
-      />
       <div
-        className={`absolute inset-0 -z-10 ${
-          big
-            ? ""
-            : "bg-gradient-to-t from-[#0b1022]/95 via-[#0b1022]/85 via-[55%] to-[#0b1022]/5"
-        }`}
-      />
-      <div className={`relative ${big ? "p-6 sm:p-9" : "p-6 sm:p-8"}`}>
-        <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-2">
-          {String(index + 1).padStart(2, "0")} · {p.subtitle.split(/ — | & /)[0]} · {p.date}
+        aria-hidden
+        className="hidden md:block absolute -top-16 left-0 text-[clamp(6rem,20vw,13rem)] leading-none select-none pointer-events-none"
+        style={{ ...ARCHIVO, color: "transparent", WebkitTextStroke: "2px rgba(183,193,236,0.25)", letterSpacing: "-0.04em" }}
+      >
+        01
+      </div>
+      <div className="relative flex flex-col lg:flex-row lg:items-center">
+        <div className="relative lg:w-[64%] shrink-0">
+          <img
+            src={p.image}
+            alt=""
+            loading="lazy"
+            className="w-full aspect-[16/10] object-cover rounded-3xl [-webkit-mask-image:linear-gradient(180deg,#000_62%,transparent)] [mask-image:linear-gradient(180deg,#000_62%,transparent)] lg:[-webkit-mask-image:linear-gradient(90deg,#000_58%,transparent)] lg:[mask-image:linear-gradient(90deg,#000_58%,transparent)]"
+          />
         </div>
-        <h3
-          className={`mb-3 leading-[1.05] ${
-            big ? "text-[clamp(2.4rem,8vw,3.4rem)]" : "text-[clamp(1.6rem,6vw,1.9rem)]"
-          }`}
-          style={{ fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%", color: "#f4efe6", letterSpacing: "-0.02em" }}
-        >
-          {p.title}
-        </h3>
-        <p className={`text-[#c4cae6] leading-relaxed mb-4 ${big ? "max-w-xl text-base" : "text-sm max-w-md"}`}>
-          {p.blurb}
-        </p>
-        <div className="flex flex-wrap gap-2 mb-5">
-          {p.tech.map((t) => (
-            <span key={t} className="px-3 py-1 rounded-full bg-[#2A3460] text-[#B7C1EC] font-mono text-[11px]">
-              {t}
-            </span>
-          ))}
-          {p.extraBadge && (
-            <span className="px-3 py-1 rounded-full bg-[#1c4a3c] text-[#7fe0b5] font-mono text-[11px]">
-              {p.extraBadge}
-            </span>
+        <div className="relative -mt-14 sm:-mt-20 lg:mt-0 lg:-ml-[10%] lg:w-[46%] px-1 sm:px-0">
+          <h3
+            className="text-[clamp(2.6rem,9vw,4.2rem)] leading-[1.05] mb-3"
+            style={{ ...ARCHIVO, color: "#f4efe6", letterSpacing: "-0.02em" }}
+          >
+            {p.title}
+          </h3>
+          <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-4">
+            {p.subtitle} · {p.date}
+          </div>
+          <p className="text-[#c4cae6] leading-relaxed mb-5 max-w-lg">{p.blurb}</p>
+          {p.features && (
+            <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-[#A9B1D1] mb-3">
+              {p.features.slice(0, 3).map((f) => (
+                <span key={f.label}>+ {f.label}</span>
+              ))}
+            </div>
           )}
-        </div>
-        <div className="flex flex-wrap gap-3">
-          {p.demo && (
-            <a
-              href={p.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${btn} bg-[#D8D2C7] text-[#131a33] hover:bg-[#ece6da]`}
-            >
-              {p.demoLabel ?? "Live demo"}
-              {p.demoLabel ? <Play className="w-3.5 h-3.5" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
-            </a>
-          )}
-          {p.github && (
-            <a
-              href={p.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${btn} ${
-                p.demo
-                  ? "border border-[#3A4577] text-[#f4efe6] hover:bg-[#2A3460]/60"
-                  : "bg-[#D8D2C7] text-[#131a33] hover:bg-[#ece6da]"
-              }`}
-            >
-              GitHub <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          )}
+          <div className="flex flex-wrap gap-2 mb-6">
+            {p.tech.map((t) => (
+              <span key={t} className="px-3 py-1 rounded-full bg-[#2A3460] text-[#B7C1EC] font-mono text-[11px]">
+                {t}
+              </span>
+            ))}
+          </div>
+          <ProjectLinks p={p} solidGithub />
         </div>
       </div>
+    </motion.article>
+  );
+}
+
+/** Secondary projects: a poster with a giant outlined word instead of a screenshot. */
+function ProjectPoster({ project: p, index }: { project: Project; index: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: (index - 1) * 0.1 }}
+      className={`relative isolate overflow-hidden rounded-[30px] min-h-[28rem] md:min-h-[30rem] flex flex-col justify-end p-7 sm:p-8 md:p-11 ${POSTER_BG[(index - 1) % POSTER_BG.length]}`}
+    >
+      <div
+        aria-hidden
+        className="absolute left-5 md:left-9 top-3 md:top-5 -z-10 leading-none whitespace-nowrap select-none pointer-events-none text-[min(21vw,8.5rem)] sm:text-[min(11vw,8.5rem)]"
+        style={{ ...ARCHIVO, color: "transparent", WebkitTextStroke: "2.5px rgba(183,193,236,0.45)", letterSpacing: "-0.04em" }}
+      >
+        {p.word}
+      </div>
+      <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-2">
+        {String(index + 1).padStart(2, "0")} · {p.subtitle.split(/ — | & /)[0]} · {p.date}
+      </div>
+      <h3
+        className="text-[clamp(1.7rem,6vw,2.5rem)] leading-[1.05] mb-3"
+        style={{ ...ARCHIVO, color: "#f4efe6", letterSpacing: "-0.02em" }}
+      >
+        {p.title}
+      </h3>
+      <p className="text-[#c4cae6] text-sm sm:text-base leading-relaxed mb-5 max-w-md">{p.blurb}</p>
+      <div className="flex flex-wrap gap-2 mb-5">
+        {p.tech.map((t) => (
+          <span key={t} className="px-3 py-1 rounded-full bg-[#2A3460]/80 text-[#B7C1EC] font-mono text-[11px]">
+            {t}
+          </span>
+        ))}
+        {p.extraBadge && (
+          <span className="px-3 py-1 rounded-full bg-[#1c4a3c] text-[#7fe0b5] font-mono text-[11px]">{p.extraBadge}</span>
+        )}
+      </div>
+      <ProjectLinks p={p} />
     </motion.article>
   );
 }
