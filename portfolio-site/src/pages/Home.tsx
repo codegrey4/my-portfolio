@@ -392,6 +392,7 @@ export default function Home() {
 
         {/* ── PROJECTS ── (tiles come from src/data/projects.tsx) */}
         <section id="projects" className="relative py-16 md:py-24 max-w-6xl mx-auto">
+          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-5">— Selected work</div>
           <h2
             className="mb-12 md:mb-16 text-[clamp(2.4rem,9.5vw,4.5rem)] leading-[1.05]"
             style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}
@@ -400,7 +401,7 @@ export default function Home() {
             <span style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC" }}>Projects</span>
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 px-2 md:px-0">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 px-2 md:px-0 max-w-[21rem] md:max-w-[62rem] mx-auto">
             {projects.map((p, i) => (
               <Polaroid key={p.id} project={p} index={i} />
             ))}
@@ -552,15 +553,15 @@ function Polaroid({ project: p, index }: { project: Project; index: number }) {
       whileHover={{ rotate: 0, y: -6, scale: 1.02 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.12 }}
-      className={`polaroid relative bg-[#f4efe6] text-[#131a33] rounded-[4px] p-3.5 pb-5 shadow-[0_40px_60px_-24px_rgba(0,0,0,0.9)] ${t.offset}`}
+      className={`polaroid relative bg-[#e3dac9] text-[#131a33] rounded-[4px] p-3 pb-4 shadow-[0_40px_60px_-24px_rgba(0,0,0,0.9)] ${t.offset}`}
     >
       <div
         aria-hidden
-        className="absolute left-1/2 -top-4 h-7 w-24 -translate-x-1/2 bg-[#D8D2C7]/80"
+        className="absolute left-1/2 -top-4 h-7 w-24 -translate-x-1/2 bg-[#bdb4a2]/80"
         style={{ transform: `translateX(-50%) rotate(${index % 2 ? 4 : -3}deg)` }}
       />
       <img src={p.image} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover rounded-[2px]" />
-      <h3 className="text-2xl leading-[1.1] mt-4 mb-1.5" style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}>
+      <h3 className="text-[1.4rem] leading-[1.1] mt-3.5 mb-1" style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}>
         {p.title}
       </h3>
       <p className="text-sm opacity-75 mb-1">{p.subtitle}</p>
