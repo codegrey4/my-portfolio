@@ -440,7 +440,7 @@ export default function Home() {
                 icon: <Gamepad2 className="w-6 h-6" />,
                 desc: "Analysing mechanics while enjoying the narrative.",
                 img: SPORTS_IMAGES[2],
-                lift: "object-center brightness-[1.7] contrast-[1.05]",
+                lift: "object-center",
               },
             ].map((item, i) => (
               <motion.div
