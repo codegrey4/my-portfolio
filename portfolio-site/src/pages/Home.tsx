@@ -32,7 +32,7 @@ const navItems = [
 
 const SPORTS_IMAGES = [
   "/sports/basketball.jpg",
-  "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=600&q=80",
+  "/sports/running.jpg",
   "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
 ];
 
@@ -426,18 +426,21 @@ export default function Home() {
                 icon: <Trophy className="w-6 h-6" />,
                 desc: "Court vision translates to code vision. Always playing to win.",
                 img: SPORTS_IMAGES[0],
+                lift: "object-[center_70%] brightness-[1.25]",
               },
               {
                 title: "Running",
                 icon: <Zap className="w-6 h-6" />,
                 desc: "Endurance training for the long debugging sessions.",
                 img: SPORTS_IMAGES[1],
+                lift: "object-[center_60%]",
               },
               {
                 title: "Gaming",
                 icon: <Gamepad2 className="w-6 h-6" />,
                 desc: "Analysing mechanics while enjoying the narrative.",
                 img: SPORTS_IMAGES[2],
+                lift: "object-center brightness-[1.7] contrast-[1.05]",
               },
             ].map((item, i) => (
               <motion.div
@@ -452,9 +455,9 @@ export default function Home() {
                   <img
                     src={item.img}
                     alt={item.title}
-                    className="w-full h-full object-cover object-[center_70%] opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                    className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${item.lift ?? ""}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1B2347]/20 to-[#1B2347]"></div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[55%] to-[#1B2347]"></div>
                 </div>
                 <div className="p-6 bg-[#1B2347]">
                   <div className="flex items-center gap-3 mb-3">
