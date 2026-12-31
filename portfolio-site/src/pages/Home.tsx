@@ -401,7 +401,7 @@ export default function Home() {
             <span style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC" }}>Projects</span>
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-12 px-2 md:px-0 max-w-[21rem] md:max-w-[64rem] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-20 md:gap-20 px-2 md:px-0 max-w-[21rem] md:max-w-[68rem] mx-auto">
             {projects.map((p, i) => (
               <Polaroid key={p.id} project={p} index={i} />
             ))}
