@@ -433,7 +433,7 @@ export default function Home() {
                 icon: <Zap className="w-6 h-6" />,
                 desc: "Endurance training for the long debugging sessions.",
                 img: SPORTS_IMAGES[1],
-                lift: "object-[center_60%]",
+                lift: "object-[center_26%]",
               },
               {
                 title: "Gaming",
