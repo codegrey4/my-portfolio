@@ -31,7 +31,7 @@ const navItems = [
 ];
 
 const SPORTS_IMAGES = [
-  "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80",
+  "/sports/basketball.jpg",
   "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=600&q=80",
   "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
 ];
@@ -410,7 +410,14 @@ export default function Home() {
 
         {/* ── SPORTS ── */}
         <section id="sports" className="py-16 md:py-20 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold mb-12 font-mono text-center">{"AFK_Activities"}</h2>
+          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-5">— Away from keyboard</div>
+          <h2
+            className="mb-12 md:mb-16 text-[clamp(2.4rem,9.5vw,4.5rem)] leading-[1.05]"
+            style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}
+          >
+            <span style={{ color: "#f4efe6" }}>AFK </span>
+            <span style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC" }}>Activities</span>
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -439,24 +446,24 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="group relative rounded-xl overflow-hidden border border-border hover:border-primary/40 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
+                className="group relative rounded-xl overflow-hidden border border-[#2D365F] bg-[#1B2347] hover:border-[#B7C1EC]/40 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]"
               >
-                <div className="relative h-44 overflow-hidden">
+                <div className="relative h-52 overflow-hidden">
                   <img
                     src={item.img}
                     alt={item.title}
-                    className="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
+                    className="w-full h-full object-cover object-[center_70%] opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-card"></div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1B2347]/20 to-[#1B2347]"></div>
                 </div>
-                <div className="p-6 bg-card">
+                <div className="p-6 bg-[#1B2347]">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-[#2A3460]/60 text-[#B7C1EC] rounded-lg flex items-center justify-center">
                       {item.icon}
                     </div>
-                    <h3 className="text-xl font-bold">{item.title}</h3>
+                    <h3 className="text-xl font-bold text-[#f4efe6]">{item.title}</h3>
                   </div>
-                  <p className="text-muted-foreground text-sm font-mono">{item.desc}</p>
+                  <p className="text-[#A9B1D1] text-sm font-mono">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
