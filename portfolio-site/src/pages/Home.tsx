@@ -8,6 +8,7 @@ import {
   Zap,
   Linkedin,
   Github,
+  Instagram,
   Play,
   ArrowUpRight,
   Menu,
@@ -36,6 +37,15 @@ const SPORTS_IMAGES = [
   "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
 ];
 
+
+const INSTAGRAM_URL = "https://www.instagram.com/"; // TODO: replace with the real profile link
+
+const CONTACTS = [
+  { label: "Gmail", note: "Send me a message", href: "mailto:khadijashiraz454@gmail.com", icon: <Mail className="w-5 h-5" /> },
+  { label: "LinkedIn", note: "Let's connect", href: "https://www.linkedin.com/in/khadija-s", icon: <Linkedin className="w-5 h-5" /> },
+  { label: "GitHub", note: "See the code", href: "https://github.com/codegrey4", icon: <Github className="w-5 h-5" /> },
+  { label: "Instagram", note: "Say hi", href: INSTAGRAM_URL, icon: <Instagram className="w-5 h-5" /> },
+];
 
 type Logo = { src: string; alt: string };
 
@@ -476,42 +486,65 @@ export default function Home() {
         {/* ── CONTACT ── */}
         <section id="contact" className="py-16 md:py-20 pb-24 max-w-6xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
           >
-            <div className="group relative overflow-hidden rounded-3xl bg-primary text-white px-5 sm:px-10 py-14 md:py-16 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_32px_60px_-28px_rgba(0,0,0,0.9)]">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#dbe6f5]/20 transition-transform duration-500 group-hover:scale-110" />
-            <div className="pointer-events-none absolute -bottom-28 -left-20 h-56 w-56 rounded-full bg-[#8fb0cf]/45 transition-transform duration-500 group-hover:scale-110" />
-            <div className="relative">
-            <h2 className="text-[clamp(1.2rem,6.2vw,1.875rem)] font-bold mb-6 font-mono">{"Initiate_Connection"}</h2>
-            <p className="text-white/75 mb-10">
-              Ready to collaborate on the next big project? My inbox is open.
-            </p>
+            {/* Laptop: centred navy panel with pill buttons */}
+            <div className="hidden md:block max-w-3xl mx-auto text-center">
+              <div className="group relative overflow-hidden rounded-3xl border border-[#2D365F] bg-[#1B2347] px-10 py-16 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#B7C1EC]/40">
+                <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#B7C1EC]/15 transition-transform duration-500 group-hover:scale-110" />
+                <div className="pointer-events-none absolute -bottom-28 -left-20 h-56 w-56 rounded-full bg-[#3A4577]/70 transition-transform duration-500 group-hover:scale-110" />
+                <div className="relative">
+                  <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-5">— Get in touch</div>
+                  <h2 className="mb-6 text-[clamp(2.4rem,9.5vw,4.5rem)] leading-[1.05]" style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}>
+                    <span style={{ color: "#f4efe6" }}>Initiate </span>
+                    <span style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC" }}>Connection</span>
+                  </h2>
+                  <p className="text-[#A9B1D1] mb-10">Ready to collaborate on the next big project? My inbox is open.</p>
+                  <div className="flex items-center justify-center gap-4 flex-wrap">
+                    {CONTACTS.map((c) => (
+                      <a
+                        key={c.label}
+                        href={c.href}
+                        {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="inline-flex items-center gap-3 px-7 py-4 bg-[#f4efe6] text-[#131a33] font-mono font-bold rounded-full hover:bg-white hover:scale-105 transition-all"
+                      >
+                        {c.icon}
+                        {c.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap">
-              {[
-                { label: "Gmail", href: "mailto:khadijashiraz454@gmail.com", icon: <Mail className="w-5 h-5" /> },
-                {
-                  label: "LinkedIn",
-                  href: "https://www.linkedin.com/in/khadija-s",
-                  icon: <Linkedin className="w-5 h-5" />,
-                },
-                { label: "GitHub", href: "https://github.com/codegrey4", icon: <Github className="w-5 h-5" /> },
-              ].map((c) => (
-                <a
-                  key={c.label}
-                  href={c.href}
-                  {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#eef2f6] text-[#121316] font-mono font-bold rounded-full hover:bg-white hover:scale-105 transition-all group"
-                >
-                  {c.icon}
-                  {c.label}
-                </a>
-              ))}
-            </div>
-            </div>
+            {/* Mobile: big heading + link rows */}
+            <div className="md:hidden">
+              <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-5">— Get in touch</div>
+              <h2 className="text-[clamp(2.4rem,11vw,3.4rem)] leading-[1] mb-5" style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}>
+                <span style={{ color: "#f4efe6" }}>Initiate</span>
+                <br />
+                <span style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC" }}>Connection</span>
+              </h2>
+              <p className="text-[#A9B1D1] mb-8">Ready to collaborate on the next big project? My inbox is open.</p>
+              <div className="border-t border-[#2D365F]">
+                {CONTACTS.map((c) => (
+                  <a
+                    key={c.label}
+                    href={c.href}
+                    {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="flex items-center gap-4 py-5 border-b border-[#2D365F] active:bg-[#B7C1EC]/5"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2A3460] text-[#B7C1EC]">{c.icon}</span>
+                    <span className="flex-1">
+                      <span className="block text-[1.35rem] text-[#f4efe6] leading-tight" style={{ ...ARCHIVO, letterSpacing: "-0.01em" }}>{c.label}</span>
+                      <span className="block font-mono text-xs text-[#A9B1D1] mt-1">{c.note}</span>
+                    </span>
+                    <ArrowUpRight className="w-6 h-6 text-[#B7C1EC]" />
+                  </a>
+                ))}
+              </div>
             </div>
           </motion.div>
         </section>
