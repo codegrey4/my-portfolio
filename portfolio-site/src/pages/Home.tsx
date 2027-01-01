@@ -502,16 +502,22 @@ export default function Home() {
                     <span style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC" }}>Connection</span>
                   </h2>
                   <p className="text-[#A9B1D1] mb-10">Ready to collaborate on the next big project? My inbox is open.</p>
-                  <div className="flex items-center justify-center gap-4 flex-wrap">
+                  <div className="grid grid-cols-2 gap-4 max-w-xl mx-auto text-left">
                     {CONTACTS.map((c) => (
                       <a
                         key={c.label}
                         href={c.href}
                         {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="inline-flex items-center gap-3 px-7 py-4 bg-[#f4efe6] text-[#131a33] font-mono font-bold rounded-full hover:bg-white hover:scale-105 transition-all"
+                        className="group/tile relative flex items-center gap-4 rounded-2xl border border-[#3A4577] bg-[#131a33]/60 px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#B7C1EC] hover:bg-[#f4efe6]"
                       >
-                        {c.icon}
-                        {c.label}
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#2A3460] text-[#B7C1EC] transition-colors duration-300 group-hover/tile:bg-[#131a33] group-hover/tile:text-[#f4efe6]">
+                          {c.icon}
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-[1.15rem] leading-tight text-[#f4efe6] transition-colors duration-300 group-hover/tile:text-[#131a33]" style={{ ...ARCHIVO, letterSpacing: "-0.01em" }}>{c.label}</span>
+                          <span className="block font-mono text-xs text-[#A9B1D1] mt-1 transition-colors duration-300 group-hover/tile:text-[#131a33]/70">{c.note}</span>
+                        </span>
+                        <ArrowUpRight className="w-5 h-5 text-[#B7C1EC] transition-all duration-300 group-hover/tile:text-[#131a33] group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5" />
                       </a>
                     ))}
                   </div>
