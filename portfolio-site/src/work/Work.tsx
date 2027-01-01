@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, Github, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Menu, MessageCircle, X } from "lucide-react";
 import { work, whatsappLink, type WorkItem } from "../data/work";
 
 function Card({ item }: { item: WorkItem }) {
@@ -102,15 +102,15 @@ export default function Work() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
           scrolled || menuOpen
-            ? "border-b-2 border-beige backdrop-blur-sm bg-navy/70"
-            : "border-b border-beige/15 bg-transparent"
+            ? "border-b-2 border-[#56738F] md:border-beige backdrop-blur-md md:backdrop-blur-sm bg-navy/70"
+            : "border-b border-white/10 md:border-beige/15 bg-transparent"
         }`}
       >
         <div className="w-full px-4 md:px-8 h-16 flex items-center justify-between gap-2">
           <a
             href="/"
             aria-label="Khadija Shiraz, back to portfolio"
-            className="w-10 h-10 rounded-full bg-beige text-navy flex items-center justify-center font-serif font-bold text-lg shrink-0"
+            className="w-10 h-10 rounded-full bg-[#56738F] text-white md:bg-beige md:text-navy flex items-center justify-center font-serif font-bold text-lg shrink-0 hover:opacity-90 transition-opacity"
           >
             KS
           </a>
@@ -131,13 +131,13 @@ export default function Work() {
             </nav>
             <a
               href="/"
-              className="shrink-0 text-[11px] sm:text-[13px] font-mono tracking-[0.1em] uppercase rounded-full bg-beige text-navy px-3 py-1.5 transition-all duration-300 hover:bg-white hover:-translate-y-0.5"
+              className="shrink-0 whitespace-nowrap text-[11px] sm:text-[13px] font-mono font-medium tracking-[0.05em] sm:tracking-[0.1em] uppercase rounded-full border border-[#3d5a94] bg-[#1b2a4a] text-white px-3 py-1.5 transition-all duration-300 hover:bg-[#24386a] md:border-transparent md:bg-beige md:text-navy md:font-normal md:hover:bg-white md:hover:-translate-y-0.5"
             >
               ← Portfolio
             </a>
             <button
               type="button"
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-beige/40 text-beige"
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-[#3A4577] bg-[#1B2347] text-[#f4efe6] transition-colors duration-200 hover:bg-[#2A3460]"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((o) => !o)}
@@ -147,9 +147,18 @@ export default function Work() {
           </div>
         </div>
         {menuOpen && (
-          <nav className="md:hidden border-t border-beige/20 bg-navy/95 px-4 py-3 flex flex-col font-mono text-sm tracking-[0.1em] uppercase text-beige">
+          <nav className="md:hidden border-t border-[#2D365F] bg-gradient-to-b from-[#131a33]/95 to-[#0b1022]/95 backdrop-blur-md px-4 pt-2 pb-4 flex flex-col">
             {NAV.map(([label, id]) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)} className="py-3">
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setMenuOpen(false)}
+                className={`font-mono text-sm uppercase tracking-[0.14em] py-3.5 px-3 -mx-1 rounded-lg border-l-2 transition-colors ${
+                  active === id
+                    ? "text-[#f4efe6] bg-[#2A3460]/50 border-[#B7C1EC]"
+                    : "text-[#A9B1D1] border-transparent hover:text-[#f4efe6]"
+                }`}
+              >
                 {label}
               </a>
             ))}
@@ -210,18 +219,20 @@ export default function Work() {
         </section>
 
         <section id="contact" className="scroll-mt-24 py-16 md:py-20 pb-24">
-          <div className="group relative overflow-hidden max-w-3xl mx-auto rounded-3xl bg-gradient-to-br from-[#2d3f6f] via-[#4a456f] to-[#7a4e58] text-white px-6 sm:px-10 py-14 md:py-16 text-center transition-all duration-300 ease-out hover:-translate-y-1.5 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.6)] hover:shadow-[0_32px_60px_-28px_rgba(0,0,0,0.7)]">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#e8a06a]/25 transition-transform duration-500 group-hover:scale-110" />
-            <div className="pointer-events-none absolute -bottom-28 -left-20 h-56 w-56 rounded-full bg-[#9aa7d8]/25 transition-transform duration-500 group-hover:scale-110" />
+          <div className="group relative overflow-hidden max-w-3xl mx-auto rounded-3xl border border-[#2D365F] bg-[#1B2347] text-white px-6 sm:px-10 py-14 md:py-[4.5rem] text-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#B7C1EC]/40 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.6)] hover:shadow-[0_32px_60px_-28px_rgba(0,0,0,0.7)]">
+            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#e8a06a]/22 transition-transform duration-500 group-hover:scale-110" />
+            <div className="pointer-events-none absolute -bottom-28 -left-20 h-56 w-56 rounded-full bg-[#9aa7d8]/15 transition-transform duration-500 group-hover:scale-110" />
             <div className="relative">
-              <h2 className="font-serif font-semibold text-3xl md:text-4xl">Need a website for your business?</h2>
-              <p className="mt-4 text-white/75">Let's talk about what you need.</p>
+              <p className="font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#e8a06a] mb-5">Let's work together</p>
+              <h2 className="font-serif font-semibold text-[2rem] leading-[1.08] md:text-[3.5rem] md:leading-[1.05] text-beige tracking-[-0.02em]">Need a website for your business?</h2>
+              <p className="mt-5 text-beige/75">Let's talk about what you need.</p>
               <a
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-8 rounded-full bg-beige text-navy px-7 py-3 text-sm font-medium transition-all duration-300 hover:bg-white hover:scale-105"
+                className="inline-flex items-center gap-2 mt-8 rounded-full bg-beige text-navy px-7 py-3.5 text-sm font-medium transition-all duration-300 hover:bg-white hover:scale-105"
               >
+                <MessageCircle className="w-[18px] h-[18px]" />
                 Get in touch on WhatsApp{" "}
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
