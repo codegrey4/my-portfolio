@@ -38,7 +38,7 @@ const SPORTS_IMAGES = [
 ];
 
 
-const INSTAGRAM_URL = "https://www.instagram.com/"; // TODO: replace with the real profile link
+const INSTAGRAM_URL = "https://www.instagram.com/code_grey4";
 
 const CONTACTS = [
   { label: "Gmail", note: "Send me a message", href: "mailto:khadijashiraz454@gmail.com", icon: <Mail className="w-5 h-5" /> },
