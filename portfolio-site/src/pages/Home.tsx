@@ -308,12 +308,12 @@ export default function Home() {
                 className="leading-[0.9] mb-8"
                 style={{ fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" }}
               >
-                <span className="block text-[clamp(2.8rem,14vw,5.5rem)]" style={{ color: "#f4efe6", letterSpacing: "-0.02em" }}>
+                <span className="block text-[clamp(2.2rem,12vw,4rem)] md:text-[clamp(2.8rem,14vw,5.5rem)]" style={{ color: "#f4efe6", letterSpacing: "-0.02em" }}>
                   About
                 </span>
                 <span
-                  className="block text-[clamp(2.8rem,14vw,5.5rem)]"
-                  style={{ color: "transparent", WebkitTextStroke: "2.5px #B7C1EC", letterSpacing: "-0.02em" }}
+                  className="block text-[clamp(2.2rem,12vw,4rem)] md:text-[clamp(2.8rem,14vw,5.5rem)]"
+                  style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC", letterSpacing: "-0.02em" }}
                 >
                   Me
                 </span>
@@ -404,7 +404,7 @@ export default function Home() {
         <section id="projects" className="relative py-16 md:py-24 max-w-6xl mx-auto">
           <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-5">— Selected work</div>
           <h2
-            className="mb-12 md:mb-16 text-[clamp(2.4rem,9.5vw,4.5rem)] leading-[1.05]"
+            className="mb-12 md:mb-16 text-[clamp(2.2rem,12vw,4rem)] md:text-[clamp(2.4rem,9.5vw,4.5rem)] leading-[1.05]"
             style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}
           >
             <span style={{ color: "#f4efe6" }}>Featured </span>
@@ -422,7 +422,7 @@ export default function Home() {
         <section id="sports" className="py-16 md:py-20 max-w-6xl mx-auto">
           <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-5">— Away from keyboard</div>
           <h2
-            className="mb-12 md:mb-16 text-[clamp(2.4rem,9.5vw,4.5rem)] leading-[1.05]"
+            className="mb-12 md:mb-16 text-[clamp(2.2rem,12vw,4rem)] md:text-[clamp(2.4rem,9.5vw,4.5rem)] leading-[1.05]"
             style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}
           >
             <span style={{ color: "#f4efe6" }}>AFK </span>
@@ -528,7 +528,7 @@ export default function Home() {
             {/* Mobile: big heading + link rows */}
             <div className="md:hidden">
               <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#A9B1D1] mb-5">— Get in touch</div>
-              <h2 className="text-[clamp(2.4rem,11vw,3.4rem)] leading-[1] mb-5" style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}>
+              <h2 className="text-[clamp(2.2rem,12vw,4rem)] leading-[1] mb-5" style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}>
                 <span style={{ color: "#f4efe6" }}>Initiate</span>
                 <br />
                 <span style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC" }}>Connection</span>
