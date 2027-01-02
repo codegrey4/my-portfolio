@@ -345,14 +345,6 @@ export default function Home() {
                 small businesses, clean, fast, and actually made to bring in customers.
               </p>
 
-              <div className="flex flex-wrap gap-2 mt-7">
-                {["Web Development", "Python", "SQL"].map((t) => (
-                  <span key={t} className="px-4 py-1.5 rounded-full bg-[#2A3460] text-[#B7C1EC] font-mono text-xs">
-                    {t}
-                  </span>
-                ))}
-              </div>
-
               <div className="grid grid-cols-3 gap-4 sm:gap-10 mt-9 max-w-md">
                 {[
                   { label: "Typing speed", to: 48, unit: "WPM" },
