@@ -1,7 +1,7 @@
 {
-  "name": "Khadija Shiraz — Portfolio",
-  "short_name": "Khadija",
-  "description": "Software developer portfolio",
+  "name": "Portfolio",
+  "short_name": "Portfolio",
+  "description": "Portfolio",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
