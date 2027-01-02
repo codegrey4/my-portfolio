@@ -131,7 +131,7 @@ export default function Work() {
             </nav>
             <a
               href="/"
-              className="shrink-0 whitespace-nowrap text-[11px] sm:text-[13px] font-mono font-medium tracking-[0.05em] sm:tracking-[0.1em] uppercase rounded-full border border-[#3d5a94] bg-[#1b2a4a] text-white px-3 py-1.5 transition-all duration-300 hover:bg-[#24386a] md:border-transparent md:bg-beige md:text-navy md:font-normal md:hover:bg-white md:hover:-translate-y-0.5"
+              className="shrink-0 whitespace-nowrap text-[11px] sm:text-[13px] font-mono font-medium tracking-[0.05em] sm:tracking-[0.1em] uppercase rounded-full border border-[#f4efe6] md:border-transparent bg-[#f4efe6] md:bg-beige text-[#1B2347] md:text-navy px-3 py-1.5 transition-all duration-300 hover:bg-white md:font-normal md:hover:-translate-y-0.5"
             >
               ← Portfolio
             </a>

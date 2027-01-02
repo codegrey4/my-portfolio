@@ -141,7 +141,7 @@ export default function Home() {
             </div>
             <a
               href="/work/"
-              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono font-medium uppercase tracking-[0.05em] sm:tracking-[0.1em] px-3 py-1.5 rounded-full bg-[#1b2a4a] border border-[#3d5a94] transition-colors duration-200 text-white hover:bg-[#24386a] hover:text-white"
+              className="whitespace-nowrap text-[11px] sm:text-[13px] font-mono font-medium uppercase tracking-[0.05em] sm:tracking-[0.1em] px-3 py-1.5 rounded-full bg-[#f4efe6] border border-[#f4efe6] transition-all duration-300 text-[#1B2347] hover:bg-white hover:border-white"
             >
               Websites ↗
             </a>
