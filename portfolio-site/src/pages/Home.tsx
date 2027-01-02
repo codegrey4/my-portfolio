@@ -256,7 +256,7 @@ export default function Home() {
               >
                 <a
                   href="/work/"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#f4efe6] text-[#1B2347] px-7 py-3 font-mono text-sm font-extrabold transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_14px_30px_-12px_rgba(169,177,209,0.55)]"
+                  className="group inline-flex items-center gap-2 rounded-full border border-[#f4efe6]/50 bg-[#f4efe6]/12 text-[#f4efe6] px-7 py-3 font-mono text-sm font-extrabold backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#f4efe6] hover:bg-[#f4efe6]/22 hover:shadow-[0_14px_30px_-12px_rgba(169,177,209,0.55)]"
                 >
                   Get a website
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
