@@ -557,7 +557,7 @@ export default function Home() {
       </main>
 
       {/* ── FOOTER ── */}
-      <footer className="bg-[#0b1022] border-t border-white py-5">
+      <footer className="bg-[#0b1022] border-t border-white/35 py-5">
         <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 font-mono text-sm text-[#A9B1D1] text-right">
           © {new Date().getFullYear()} Khadija Shiraz
         </div>
