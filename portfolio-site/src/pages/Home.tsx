@@ -308,11 +308,11 @@ export default function Home() {
                 className="leading-[0.9] mb-8"
                 style={{ fontFamily: "'Archivo', 'Space Grotesk', sans-serif", fontWeight: 900, fontStretch: "125%" }}
               >
-                <span className="block text-[clamp(2.2rem,12vw,4rem)] md:text-[clamp(2.8rem,14vw,5.5rem)]" style={{ color: "#f4efe6", letterSpacing: "-0.02em" }}>
+                <span className="block text-[clamp(2.2rem,12vw,4rem)] md:text-[clamp(2.4rem,9.5vw,4.5rem)]" style={{ color: "#f4efe6", letterSpacing: "-0.02em" }}>
                   About
                 </span>
                 <span
-                  className="block text-[clamp(2.2rem,12vw,4rem)] md:text-[clamp(2.8rem,14vw,5.5rem)]"
+                  className="block text-[clamp(2.2rem,12vw,4rem)] md:text-[clamp(2.4rem,9.5vw,4.5rem)]"
                   style={{ color: "transparent", WebkitTextStroke: "2px #B7C1EC", letterSpacing: "-0.02em" }}
                 >
                   Me
