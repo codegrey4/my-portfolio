@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, animate, useInView } from "framer-motion";
 import {
   Terminal,
   Gamepad2,
@@ -22,7 +22,6 @@ import javascriptLogo from "../assets/logos/javascript.svg";
 import { projects, type Project } from "../data/projects";
 
 // ── Editable content ──────────────────────────────────────────────
-const TYPING_SPEED = "48 WPM";
 
 const navItems = [
   { name: "About", href: "#about" },
@@ -63,6 +62,23 @@ const skills: { name: string; logos: Logo[]; desc: string; learning?: boolean }[
 ];
 
 const LOGO_SIZE = 32; // every logo is drawn in the same square so they all look the same size
+
+// Counts up from 0 to `to` the first time it scrolls into view.
+function CountUp({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(to);
+      return;
+    }
+    const controls = animate(0, to, { duration: 1.8, ease: "easeOut", onUpdate: (v) => setN(Math.round(v)) });
+    return () => controls.stop();
+  }, [inView, to]);
+  return <span ref={ref}>{n}</span>;
+}
 
 const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
   e.preventDefault();
@@ -337,21 +353,24 @@ export default function Home() {
                 ))}
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 mt-9 border-y border-[#A9B1D1]/25">
+              <div className="grid grid-cols-3 gap-4 sm:gap-10 mt-9 max-w-md">
                 {[
-                  { label: "Typing Speed", value: TYPING_SPEED },
-                  { label: "Accuracy", value: "97%" },
-                  { label: "Current Level", value: "Lvl 18" },
-                  { label: "Class", value: "Dev/Athlete" },
-                ].map((stat, i) => (
-                  <div
-                    key={stat.label}
-                    className={`py-5 ${i % 2 === 1 ? "pl-5 border-l border-[#A9B1D1]/25" : ""} ${
-                      i > 0 ? "sm:pl-5 sm:border-l sm:border-[#A9B1D1]/25" : ""
-                    } ${i >= 2 ? "border-t border-[#A9B1D1]/25 sm:border-t-0" : ""}`}
-                  >
-                    <div className="text-xl sm:text-base lg:text-lg font-bold font-mono text-[#f4efe6] mb-1 whitespace-nowrap">{stat.value}</div>
-                    <div className="text-[11px] font-mono text-[#A9B1D1] uppercase tracking-[0.12em]">{stat.label}</div>
+                  { label: "Typing speed", to: 48, unit: "WPM" },
+                  { label: "Accuracy", to: 97, unit: "%" },
+                  { label: "Level", to: 18, unit: "LVL" },
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <div className="text-[1.9rem] sm:text-4xl leading-none text-[#f4efe6] whitespace-nowrap" style={{ ...ARCHIVO, letterSpacing: "-0.02em" }}>
+                      <CountUp to={stat.to} />
+                      <span
+                        className="ml-1 text-[0.8rem] sm:text-sm"
+                        style={{ color: "transparent", WebkitTextStroke: "1px #B7C1EC" }}
+                      >
+                        {stat.unit}
+                      </span>
+                    </div>
+                    <div className="h-0.5 w-7 bg-[#B7C1EC] mt-3 mb-2" />
+                    <div className="text-[10px] sm:text-[11px] font-mono text-[#A9B1D1] uppercase tracking-[0.12em]">{stat.label}</div>
                   </div>
                 ))}
               </div>
