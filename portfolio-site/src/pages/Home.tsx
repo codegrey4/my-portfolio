@@ -558,9 +558,8 @@ export default function Home() {
 
       {/* ── FOOTER ── */}
       <footer className="bg-[#dfe4f5] text-[#1B2347] py-5">
-        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 flex flex-col items-end gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4 font-mono text-sm text-[#1B2347]/70">
-          <p className="opacity-70">{"// End of file"}</p>
-          <p>© {new Date().getFullYear()} Khadija Shiraz</p>
+        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 font-mono text-sm text-[#1B2347]/70 text-right">
+          © {new Date().getFullYear()} Khadija Shiraz
         </div>
       </footer>
     </div>
