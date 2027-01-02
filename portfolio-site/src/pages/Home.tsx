@@ -557,10 +557,20 @@ export default function Home() {
       </main>
 
       {/* ── FOOTER ── */}
-      <footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm py-8">
-        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 font-mono text-sm text-muted-foreground">
-          <p className="opacity-50">{"// End of file"}</p>
-          <p>© {new Date().getFullYear()} Khadija Shiraz</p>
+      <footer className="bg-[#dfe4f5] text-[#1B2347] py-10">
+        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8">
+          <nav className="flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
+            {navItems.map((item) => (
+              <a key={item.name} href={item.href} onClick={(e) => scrollTo(e, item.href)} className="hover:underline underline-offset-8 decoration-2">
+                {item.name}
+              </a>
+            ))}
+            <a href="/work/" className="hover:underline underline-offset-8 decoration-2">Websites ↗</a>
+          </nav>
+          <div className="mt-8 pt-5 border-t border-[#1B2347]/15 flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 font-mono text-sm text-[#1B2347]/70">
+            <p className="opacity-70">{"// End of file"}</p>
+            <p>© {new Date().getFullYear()} Khadija Shiraz</p>
+          </div>
         </div>
       </footer>
     </div>

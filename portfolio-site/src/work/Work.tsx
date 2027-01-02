@@ -242,8 +242,20 @@ export default function Work() {
         </div>
       </main>
 
-      <footer className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8 py-8 text-sm text-beige/60 text-right">
-        © {new Date().getFullYear()} Khadija Shiraz
+      <footer className="bg-[#dfe4f5] text-[#1B2347] py-10">
+        <div className="max-w-[calc(72rem+4rem)] mx-auto px-4 md:px-8">
+          <nav className="flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
+            {NAV.map(([label, id]) => (
+              <a key={id} href={`#${id}`} className="hover:underline underline-offset-8 decoration-2">
+                {label}
+              </a>
+            ))}
+            <a href="/" className="hover:underline underline-offset-8 decoration-2">← Portfolio</a>
+          </nav>
+          <p className="mt-8 pt-5 border-t border-[#1B2347]/15 text-sm text-[#1B2347]/70 text-right">
+            © {new Date().getFullYear()} Khadija Shiraz
+          </p>
+        </div>
       </footer>
     </div>
   );
